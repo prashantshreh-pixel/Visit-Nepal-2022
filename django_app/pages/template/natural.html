@@ -1,159 +1,205 @@
-{% extends 'base.html' %} 
-{% load static %} 
+{% extends 'base.html' %}
+{% load static %}
+
 {% block content %}
 <style>
-  #background {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 60%, var(--bg-body) 100%), url("{% static 'images/nature.jpg' %}");
-    height: 100vh;
-    background-position: center center;
-    background-size: cover;
-    background-attachment: fixed;
-    position: relative;
+  .category-search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 12px 16px;
+    border-radius: 22px;
+    margin-bottom: 2.2rem;
   }
 
-  .culture_titles {
-    font-family: great_wishes, cursive;
-    letter-spacing: 12px;
-    text-shadow: 5px 5px 15px rgba(0,0,0,0.6);
+  .category-search-input-wrap {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 420px;
+  }
+
+  .category-search-input-wrap i {
     position: absolute;
+    left: 16px;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) rotate(-25.5deg);
-    -webkit-transform: translate(-50%, -50%) rotate(-25.5deg);
-    color: white;
-    font-size: 100px;
-    font-weight: bold;
-    text-align: center;
-    width: 100%;
-    z-index: 10;
-    margin: 0;
-    white-space: nowrap;
-  }
-
-  .content-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: var(--card-shadow);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .content-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
-  }
-
-  .card-img-wrapper {
-    position: relative;
-    height: 240px;
-    overflow: hidden;
-  }
-
-  .card-img-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .content-card:hover .card-img-wrapper img {
-    transform: scale(1.08);
-  }
-
-  .card-category-badge {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: rgba(46, 125, 50, 0.9);
-    color: #ffffff;
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 20px;
-    text-transform: uppercase;
-  }
-
-  .card-body-custom {
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-  }
-
-  .card-title-custom {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--text-color);
-    margin-bottom: 0.75rem;
-  }
-
-  .card-desc-custom {
+    transform: translateY(-50%);
     color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    flex-grow: 1;
-    margin-bottom: 1.25rem;
   }
 
-  .btn-explore {
-    background: var(--primary-accent);
-    color: #ffffff !important;
-    font-weight: 600;
-    border-radius: 8px;
-    padding: 8px 18px;
-    text-decoration: none;
-    display: inline-block;
-    transition: opacity 0.2s ease;
-    align-self: start;
+  .category-search-input-wrap input {
+    padding-left: 42px;
+    border-radius: 999px;
   }
 
-  .btn-explore:hover {
-    opacity: 0.9;
+  .sibling-realm-card {
+    padding: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
   }
 </style>
 
-<!-- Full 100vh Cover Background Image with Centered Title -->
-<div id="background" class="img-fluid">
-  <div class="culture_titles">
-    <h1>Nature</h1>
-  </div>
-</div>
+<!-- HERO SLAB -->
+<section class="vn-hero-slab">
+  <div class="vn-hero-bg" style="background-image: url('{% static 'images/nature.jpg' %}');"></div>
+  <div class="vn-hero-scrim"></div>
 
-<section id="project" class="py-5" style="background-color: var(--bg-body);">
-  <div class="container my-5 py-4">
-    <h4 class="fw-bold mb-4" style="color: var(--text-color); font-size: 38px;">
-      Popular Nature Places
-    </h4>
+  <div class="vn-slab-container d-flex flex-column justify-content-between" style="min-height: calc(94vh - 160px);">
+    <div class="vn-hero-center">
+      <div class="vn-hero-kicker mb-3">
+        <i class="fa-solid fa-mountain text-warning"></i>
+        <span>Alpine Lakes · Peaks · National Parks</span>
+      </div>
+      <h1 class="vn-hero-display" data-follow-text>Nature</h1>
+      <p class="vn-hero-lead">
+        Breathe crisp Himalayan air across high-altitude glacial lakes, emerald valleys, and wild Terai jungles.
+      </p>
+    </div>
 
-    <!-- 3x3 Grid Layout -->
-    <div class="row g-4">
-      {% for post in posts %}
-      <div class="col-lg-4 col-md-6 col-sm-12">
-        <div class="content-card">
-          <div class="card-img-wrapper">
-            <img src="{{ post.image.url }}" alt="{{ post.title }}" />
-            <span class="card-category-badge">Nature</span>
-          </div>
-          <div class="card-body-custom">
-            <h3 class="card-title-custom">{{ post.title }}</h3>
-            <p class="card-desc-custom">{{ post.description|truncatewords:22 }}</p>
-            <a href="/post?id={{ post.id }}" class="btn-explore">
-              Explore Details <i class="fa-solid fa-arrow-right ms-1"></i>
-            </a>
-          </div>
-        </div>
+    <div class="vn-hero-dock">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="lg-pill lg-pill-dark"><i class="fa-solid fa-tree text-warning"></i> {{ posts|length }} Natural Wonders</span>
+        <a href="#nature-stories" class="lg-pill lg-pill-dark"><i class="fa-solid fa-arrow-down text-warning"></i> Explore Places</a>
       </div>
-      {% empty %}
-      <div class="col-12 text-center py-5">
-        <i class="fa-solid fa-tree fa-3x text-muted mb-3"></i>
-        <h4 class="text-muted">No nature posts found.</h4>
-      </div>
-      {% endfor %}
+      <a href="#nature-stories" class="vn-pour-cue">
+        <span>Scroll to Pour</span>
+        <span class="vn-pour-droplet" aria-hidden="true"></span>
+      </a>
     </div>
   </div>
 </section>
-{% endblock %}
+
+<!-- FOLLOW TEXT KINETIC RIBBON -->
+<div class="vn-kinetic-ribbon" aria-hidden="true">
+  <div class="vn-kinetic-track" data-follow-ribbon="-1" data-ribbon-speed="0.3">
+    <span>Gosainkunda</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Pokhara Valley</span><span class="vn-ribbon-dot"></span>
+    <span>Boudhanath Skyline</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Langtang Glaciers</span><span class="vn-ribbon-dot"></span>
+    <span>Chitwan National Park</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Rara Lake</span><span class="vn-ribbon-dot"></span>
+    <span>Gosainkunda</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Pokhara Valley</span><span class="vn-ribbon-dot"></span>
+  </div>
+</div>
+
+<!-- MODULAR SLAB STACK -->
+<div class="vn-slab-stack">
+
+  <!-- SLAB 01: Natural Destinations -->
+  <section class="vn-slab" id="nature-stories">
+    <div class="vn-slab-container">
+      <div class="vn-slab-header pour-reveal">
+        <div>
+          <span class="vn-slab-eyebrow">Wilderness Index</span>
+          <h2 class="vn-slab-title">Popular Natural Sanctuaries</h2>
+        </div>
+        <p class="vn-slab-subtitle m-0">
+          Scenic highland lakes, panoramic Himalayan towns, and serene retreats across Nepal.
+        </p>
+      </div>
+
+      <div class="lg-surface category-search-bar pour-reveal">
+        <div class="category-search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="lg-input" id="slabSearchInput" placeholder="Filter natural places..." aria-label="Filter natural places" />
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="lg-pill"><i class="fa-solid fa-layer-group text-warning"></i> <span id="visibleCount">{{ posts|length }}</span> Places</span>
+        </div>
+      </div>
+
+      <div class="vn-slab-grid" id="slabCardGrid" data-pour-stagger>
+        {% for post in posts %}
+        <article class="lg-surface lg-interactive vn-glass-card pour-reveal slab-filter-item" data-title="{{ post.title|lower }} {{ post.description|lower }}" data-cursor-text="Explore Place →">
+          <a href="/post?id={{ post.id }}" class="vn-glass-card-media">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy" />
+            <span class="vn-glass-card-badge" style="background: rgba(16, 128, 72, 0.8);">Nature</span>
+          </a>
+          <div class="vn-glass-card-body">
+            <h3 class="vn-glass-card-title">{{ post.title }}</h3>
+            <p class="vn-glass-card-desc">{{ post.description|truncatewords:22 }}</p>
+            <div class="vn-glass-card-footer">
+              <span class="small text-muted"><i class="fa-regular fa-calendar text-warning me-1"></i>{{ post.post_date|date:"M Y" }}</span>
+              <a href="/post?id={{ post.id }}" class="lg-btn lg-btn-accent" style="padding: 8px 16px; font-size: 0.82rem;">
+                <span>Explore</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+        {% empty %}
+        <div class="lg-surface p-5 text-center" style="grid-column: 1 / -1;">
+          <i class="fa-solid fa-tree fa-3x text-warning mb-3 opacity-75"></i>
+          <h4 class="fw-bold" style="color: var(--text-color);">No Nature Posts Found</h4>
+          <p class="text-muted mb-0">Add new natural destinations anytime and they will arrange cleanly in this slab.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAB 02: Sibling Realms -->
+  <section class="vn-slab">
+    <div class="vn-slab-container">
+      <div class="vn-slab-header pour-reveal">
+        <div>
+          <span class="vn-slab-eyebrow">Keep Exploring</span>
+          <h2 class="vn-slab-title">Other Realms of Nepal</h2>
+        </div>
+      </div>
+
+      <div class="vn-slab-grid" data-pour-stagger>
+        <a href="{% url 'culture' %}" class="lg-surface lg-interactive sibling-realm-card pour-reveal" data-cursor-text="Visit Culture →">
+          <div>
+            <span class="lg-pill mb-2" style="font-size: 0.72rem;">Realm</span>
+            <h4 class="fw-bold mb-1" style="color: var(--text-color);">Culture & Heritage</h4>
+            <p class="small text-muted mb-0">Sacred festivals, stupas & traditions</p>
+          </div>
+          <span class="lg-btn" style="padding: 10px 14px;"><i class="fa-solid fa-arrow-right text-warning"></i></span>
+        </a>
+
+        <a href="{% url 'sport' %}" class="lg-surface lg-interactive sibling-realm-card pour-reveal" data-cursor-text="Visit Sports →">
+          <div>
+            <span class="lg-pill mb-2" style="font-size: 0.72rem;">Realm</span>
+            <h4 class="fw-bold mb-1" style="color: var(--text-color);">Adventure Sports</h4>
+            <p class="small text-muted mb-0">Trekking, rafting & mountain climbs</p>
+          </div>
+          <span class="lg-btn" style="padding: 10px 14px;"><i class="fa-solid fa-arrow-right text-warning"></i></span>
+        </a>
+
+        <a href="{% url 'gallary' %}" class="lg-surface lg-interactive sibling-realm-card pour-reveal" data-cursor-text="Open Gallery →">
+          <div>
+            <span class="lg-pill mb-2" style="font-size: 0.72rem;">Community</span>
+            <h4 class="fw-bold mb-1" style="color: var(--text-color);">Visual Nepal Gallery</h4>
+            <p class="small text-muted mb-0">Authentic traveler photography</p>
+          </div>
+          <span class="lg-btn" style="padding: 10px 14px;"><i class="fa-solid fa-arrow-right text-warning"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const searchInput = document.getElementById('slabSearchInput');
+  const items = document.querySelectorAll('.slab-filter-item');
+  const countEl = document.getElementById('visibleCount');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((item) => {
+        const match = !q || item.getAttribute('data-title').includes(q);
+        item.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown;
+    });
+  }
+</script>
+{% endblock content %}

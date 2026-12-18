@@ -3,348 +3,423 @@
 
 {% block content %}
 <style>
-  /* ─── Hero Cover (Matches culture.html, natural.html, sport.html) ─── */
-  #background {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 60%, var(--bg-body) 100%), url("/static/images/base.jpeg");
-    height: 100vh;
-    background-position: center center;
-    background-size: cover;
-    background-attachment: fixed;
-    position: relative;
-  }
-
-  .Explore {
-    font-family: great_wishes, cursive;
-    letter-spacing: 12px;
-    text-shadow: 5px 5px 15px rgba(0, 0, 0, 0.6);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) rotate(-25.5deg);
-    -webkit-transform: translate(-50%, -50%) rotate(-25.5deg);
-    color: white;
-    font-weight: bold;
-    font-size: 100px;
-    text-align: center;
-    width: 100%;
-    z-index: 10;
-    margin: 0;
-    white-space: nowrap;
-  }
-
-  /* ─── About Section ─── */
-  .about-section {
-    padding: 5rem 0 2rem;
-    background: var(--bg-body);
-  }
-
-  .about-section .accent-label {
-    font-size: 0.9rem;
-    letter-spacing: 8px;
-    text-transform: uppercase;
-    color: var(--primary-accent);
-    font-weight: 700;
-  }
-
-  /* ─── Compact Feature Rows ─── */
-  .feature-row {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-    margin-bottom: 4rem;
-  }
-
-  .feature-row.reverse {
-    flex-direction: row-reverse;
-  }
-
-  .feature-img-wrap {
-    flex: 0 0 320px;
-    width: 320px;
-    height: 280px;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-  }
-
-  .feature-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 20px;
-    transition: transform 0.4s ease;
-  }
-
-  .feature-img-wrap:hover img {
-    transform: scale(1.06);
-  }
-
-  .feature-text {
-    flex: 1;
-  }
-
-  .feature-text .category-label {
-    color: var(--primary-accent);
-    font-weight: 700;
-    font-size: 0.88rem;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: 0.5rem;
-    display: block;
-  }
-
-  .feature-text h3 {
-    font-size: 1.9rem;
-    font-weight: 800;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-    line-height: 1.2;
-  }
-
-  .feature-text p {
-    color: var(--text-muted);
-    line-height: 1.75;
-    font-size: 0.97rem;
-  }
-
-  @media (max-width: 768px) {
-    .feature-row, .feature-row.reverse { flex-direction: column; }
-    .feature-img-wrap { flex: none; width: 100%; height: 220px; }
-  }
-
-  /* ─── Carousel Section ─── */
-  .facts-carousel-wrapper {
-    padding: 4rem 0 5rem;
-    background: var(--bg-body);
-  }
-
-  .swiper-outer-container {
-    position: relative;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 60px;
-  }
-
-  #factsSwiper {
-    width: 100%;
-    overflow: hidden;
-    padding: 12px 4px;
-  }
-
-  .carousel-card-item {
+  .explore-stat-card {
+    padding: 1.5rem;
+    border-radius: 22px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    gap: 0.35rem;
   }
 
-  .carousel-img-wrapper {
-    width: 100%;
-    height: 240px;
-    border-radius: 18px;
+  .explore-stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-accent), #ffb043);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+
+  .explore-stat-label {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--text-color);
+  }
+
+  .explore-stat-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Carousel inside Liquid Glass Slab */
+  .carousel-slab-frame {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    position: relative;
+  }
+
+  .carousel-card-glass {
+    padding: 10px;
+    border-radius: 22px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .carousel-thumb-box {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    background: transparent !important;
   }
 
-  .carousel-img-wrapper img {
+  .carousel-thumb-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    border-radius: 18px;
-    transition: transform 0.4s ease;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .carousel-card-item:hover .carousel-img-wrapper img {
-    transform: scale(1.06);
+  .carousel-card-glass:hover .carousel-thumb-box img {
+    transform: scale(1.07);
   }
 
-  .carousel-label {
-    margin-top: 0.75rem;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-color);
-    text-align: center;
+  .carousel-caption-bar {
+    padding: 0.95rem 0.45rem 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
 
-  /* Navigation Buttons outside carousel */
-  .swiper-btn {
-    position: absolute;
-    top: 45%;
-    transform: translateY(-50%);
+  .carousel-nav-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lg-swiper-arrow {
     width: 44px;
     height: 44px;
-    background: rgba(20, 20, 20, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ff9800;
     border-radius: 50%;
-    display: flex;
+    background: var(--lg-bg-strong);
+    backdrop-filter: var(--lg-blur);
+    -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-specular-top), var(--lg-shadow);
+    color: var(--text-color);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 100;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
   }
 
-  .swiper-btn-prev { left: 8px; }
-  .swiper-btn-next { right: 8px; }
-
-  .swiper-btn:hover {
-    background: #ff9800;
-    color: #121212;
-    transform: translateY(-50%) scale(1.1);
+  .lg-swiper-arrow:hover {
+    background: linear-gradient(135deg, #e65100, #ff9800);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.06);
   }
 
-  /* ─── Bottom Text ─── */
-  .bottom-banner {
-    padding: 4rem 0;
-    background: var(--bg-body);
+  /* Horizon CTA Slab */
+  .horizon-cta-slab {
+    padding: clamp(2.4rem, 5vw, 4rem);
+    text-align: center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 122, 51, 0.2), transparent 50%),
+      radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.18), transparent 52%),
+      var(--lg-bg-strong);
   }
 </style>
 
-<!-- Hero Cover Section -->
-<div id="background">
-  <h1 class="Explore">Explore Nepal.</h1>
-</div>
+<!-- HERO SLAB: Cinematic Cover + Follow Text + Liquid Glass Dock -->
+<section class="vn-hero-slab">
+  <div class="vn-hero-bg" style="background-image: url('{% static 'images/base.jpeg' %}');"></div>
+  <div class="vn-hero-scrim"></div>
 
-<!-- About Section -->
-<section class="about-section">
-  <div class="container">
-    <div class="text-center mb-5 col-md-9 mx-auto">
-      <span class="accent-label">Once is Not Enough</span>
-      <h2 class="fw-bold mt-2 mb-3" style="color: var(--text-color);">Discover the Land of the Himalayas</h2>
-      <p class="text-muted fs-5">
-        Nepal is a land blessed with extraordinary natural beauty and centuries-old cultural heritage — from majestic mountain summits to serene lakes and vibrant traditions.
+  <div class="vn-slab-container d-flex flex-column justify-content-between" style="min-height: calc(94vh - 160px);">
+    <div class="vn-hero-center">
+      <div class="vn-hero-kicker mb-3">
+        <i class="fa-solid fa-compass text-warning"></i>
+        <span>27.7172° N · 85.3240° E · Himalayas</span>
+      </div>
+      <h1 class="vn-hero-display" data-follow-text>Explore Nepal.</h1>
+      <p class="vn-hero-lead">
+        Where ancient sacred valleys meet eight of the world's highest peaks. Curated heritage, alpine wilderness, and thrilling journeys in one place.
       </p>
-    </div>
-
-    <!-- Feature rows -->
-    <div class="feature-row">
-      <div class="feature-img-wrap">
-        <img src="{% static 'images/buddha3.jfif' %}" alt="Nepali Culture" />
-      </div>
-      <div class="feature-text">
-        <span class="category-label">Culture</span>
-        <h3>Diversity in Culture & Heritage</h3>
-        <p>
-          Nepalese culture is a vibrant tapestry of Hinduism, Buddhism, and rich ethnic traditions — celebrated through year-round festivals, sacred stupas, ancient artwork, and warm hospitality.
-        </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="#pillars-slab" class="lg-btn lg-btn-accent">
+          <i class="fa-solid fa-compass"></i> Start Exploring
+        </a>
+        <a href="{% url 'gallary' %}" class="lg-btn" style="background: rgba(255,255,255,0.14); color: #ffffff !important; border-color: rgba(255,255,255,0.3);">
+          <i class="fa-solid fa-images"></i> Visual Gallery
+        </a>
       </div>
     </div>
 
-    <div class="feature-row reverse">
-      <div class="feature-img-wrap">
-        <img src="{% static 'images/himal.jpg' %}" alt="Natural Beauty" />
+    <!-- Bottom Liquid Glass Quick-Jump Dock -->
+    <div class="vn-hero-dock">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{% url 'culture' %}" class="lg-pill lg-pill-dark"><i class="fa-solid fa-gopuram text-warning"></i> Culture</a>
+        <a href="{% url 'natural' %}" class="lg-pill lg-pill-dark"><i class="fa-solid fa-mountain text-warning"></i> Nature</a>
+        <a href="{% url 'sport' %}" class="lg-pill lg-pill-dark"><i class="fa-solid fa-person-hiking text-warning"></i> Adventure Sports</a>
       </div>
-      <div class="feature-text">
-        <span class="category-label">Nature</span>
-        <h3>Rich in Natural Wonders</h3>
-        <p>
-          Home to 8 of the world's 10 highest peaks, Nepal draws nature lovers to its pristine alpine lakes, lush jungles in Chitwan, and dramatic mountain landscapes.
-        </p>
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-img-wrap">
-        <img src="{% static 'images/bunjee.jpg' %}" alt="Adventure Sports" />
-      </div>
-      <div class="feature-text">
-        <span class="category-label">Sports & Adventure</span>
-        <h3>Daring Adventures to Experience</h3>
-        <p>
-          For thrill-seekers: high-altitude trekking, white-water rafting, bungee jumping over deep gorges, paragliding over Phewa Lake, and jungle safari expeditions.
-        </p>
-      </div>
+      <a href="#overview-slab" class="vn-pour-cue">
+        <span>Scroll to Pour</span>
+        <span class="vn-pour-droplet" aria-hidden="true"></span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- Carousel -->
-<section class="facts-carousel-wrapper">
-  <div class="container">
-    <div class="text-center mb-4">
-      <h2 class="fw-bold" style="color: var(--text-color);">Check Out Other Interesting Facts</h2>
-      <p class="text-muted">Remarkable highlights of Nepal's wildlife and heritage</p>
+<!-- FOLLOW TEXT KINETIC RIBBON (Scroll-Driven Horizontal Typography) -->
+<div class="vn-kinetic-ribbon" aria-hidden="true">
+  <div class="vn-kinetic-track" data-follow-ribbon="-1" data-ribbon-speed="0.32">
+    <span>Sagarmatha 8,848m</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Kathmandu Valley</span><span class="vn-ribbon-dot"></span>
+    <span>Pokhara Phewa</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Annapurna Circuit</span><span class="vn-ribbon-dot"></span>
+    <span>Chitwan Safari</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Lumbini Heritage</span><span class="vn-ribbon-dot"></span>
+    <span>Sagarmatha 8,848m</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Kathmandu Valley</span><span class="vn-ribbon-dot"></span>
+    <span>Pokhara Phewa</span><span class="vn-ribbon-dot"></span>
+  </div>
+</div>
+
+<!-- MODULAR SLAB STACK (Adding new <section class="vn-slab"> auto-numbers & aligns!) -->
+<div class="vn-slab-stack">
+
+  <!-- SLAB 01: Overview & Key Nepal Telemetry -->
+  <section class="vn-slab" id="overview-slab">
+    <div class="vn-slab-container">
+      <div class="vn-slab-header centered pour-reveal">
+        <span class="vn-slab-eyebrow">Once Is Not Enough</span>
+        <h2 class="vn-slab-title">Discover the Land of the Himalayas</h2>
+        <p class="vn-slab-subtitle">
+          Nepal compresses subtropical jungles, timeless temple courtyards, and gleaming Himalayan summits into one unforgettable highland sanctuary.
+        </p>
+      </div>
+
+      <div class="vn-slab-grid-4" data-pour-stagger>
+        <div class="lg-surface lg-interactive explore-stat-card pour-reveal">
+          <span class="explore-stat-num">8 / 10</span>
+          <span class="explore-stat-label">World's Highest Peaks</span>
+          <span class="explore-stat-note">Including Mount Everest (8,848.86m)</span>
+        </div>
+        <div class="lg-surface lg-interactive explore-stat-card pour-reveal">
+          <span class="explore-stat-num">10+</span>
+          <span class="explore-stat-label">UNESCO Heritage Sites</span>
+          <span class="explore-stat-note">Ancient stupas, durbar squares & parks</span>
+        </div>
+        <div class="lg-surface lg-interactive explore-stat-card pour-reveal">
+          <span class="explore-stat-num">125+</span>
+          <span class="explore-stat-label">Living Cultures</span>
+          <span class="explore-stat-note">Year-round festivals & warm hospitality</span>
+        </div>
+        <div class="lg-surface lg-interactive explore-stat-card pour-reveal">
+          <span class="explore-stat-num">365</span>
+          <span class="explore-stat-label">Days of Adventure</span>
+          <span class="explore-stat-note">Trekking, rafting, bungee & paragliding</span>
+        </div>
+      </div>
     </div>
-    <div class="swiper-outer-container">
-      <div id="factsSwiper" class="swiper-container">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide">
-            <div class="carousel-card-item">
-              <div class="carousel-img-wrapper"><img src="{% static 'images/helicopter.jpg' %}" alt="Himalayan Flights" /></div>
-              <div class="carousel-label">Himalayan Flights & Paragliding</div>
+  </section>
+
+  <!-- SLAB 02: Three Pillars (Auto-Alternating Editorial Slabs) -->
+  <section class="vn-slab" id="pillars-slab">
+    <div class="vn-slab-container">
+      <div class="vn-slab-header pour-reveal">
+        <div>
+          <span class="vn-slab-eyebrow">Three Pillars of Nepal</span>
+          <h2 class="vn-slab-title">Curated Journeys by Realm</h2>
+        </div>
+        <p class="vn-slab-subtitle m-0">
+          Every corner of Nepal tells a distinct story — jump into living heritage, untouched nature, or high-altitude thrills.
+        </p>
+      </div>
+
+      <div class="vn-editorial-stack" data-pour-stagger>
+        <!-- Pillar 1: Culture -->
+        <article class="lg-surface lg-interactive vn-editorial-slab pour-reveal" data-cursor-text="Explore Culture →">
+          <div class="vn-editorial-media">
+            <img src="{% static 'images/buddha3.jfif' %}" alt="Nepali Culture & Heritage" />
+            <span class="vn-glass-card-badge"><i class="fa-solid fa-gopuram me-1 text-warning"></i>Culture</span>
+          </div>
+          <div class="vn-editorial-body">
+            <span class="lg-pill align-self-start" style="font-size: 0.75rem;">Living Heritage & Festivals</span>
+            <h3 class="fw-bold mb-0" style="font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); color: var(--text-color);">
+              Diversity in Culture & Sacred Art
+            </h3>
+            <p class="text-muted mb-2" style="line-height: 1.75;">
+              Nepalese culture is a vibrant tapestry of Hinduism, Buddhism, and centuries-old ethnic traditions — celebrated through grand chariot festivals, sacred stupas, woodcarved courtyards, and warm Himalayan hospitality.
+            </p>
+            <div>
+              <a href="{% url 'culture' %}" class="lg-btn lg-btn-accent">
+                <span>Explore Culture</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
           </div>
-          <div class="swiper-slide">
-            <div class="carousel-card-item">
-              <div class="carousel-img-wrapper"><img src="{% static 'images/rhino2.jpg' %}" alt="One Horned Rhino" /></div>
-              <div class="carousel-label">Asiatic One-Horned Rhino</div>
+        </article>
+
+        <!-- Pillar 2: Nature -->
+        <article class="lg-surface lg-interactive vn-editorial-slab pour-reveal" data-cursor-text="Explore Nature →">
+          <div class="vn-editorial-media">
+            <img src="{% static 'images/himal.jpg' %}" alt="Natural Beauty of Nepal" />
+            <span class="vn-glass-card-badge"><i class="fa-solid fa-mountain me-1 text-warning"></i>Nature</span>
+          </div>
+          <div class="vn-editorial-body">
+            <span class="lg-pill align-self-start" style="font-size: 0.75rem;">Peaks, Lakes & Wildlife</span>
+            <h3 class="fw-bold mb-0" style="font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); color: var(--text-color);">
+              Rich in Natural Wonders
+            </h3>
+            <p class="text-muted mb-2" style="line-height: 1.75;">
+              From glacial alpine lakes like Gosainkunda and the mirror reflections of Phewa Lake to lush wildlife sanctuaries in Chitwan, Nepal's vertical geography hosts extraordinary biodiversity.
+            </p>
+            <div>
+              <a href="{% url 'natural' %}" class="lg-btn lg-btn-accent">
+                <span>Explore Nature</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
           </div>
-          <div class="swiper-slide">
-            <div class="carousel-card-item">
-              <div class="carousel-img-wrapper"><img src="{% static 'images/polo-re.jpg' %}" alt="Elephant Polo" /></div>
-              <div class="carousel-label">Elephant Polo Tournaments</div>
+        </article>
+
+        <!-- Pillar 3: Sports -->
+        <article class="lg-surface lg-interactive vn-editorial-slab pour-reveal" data-cursor-text="Explore Sports →">
+          <div class="vn-editorial-media">
+            <img src="{% static 'images/bunjee.jpg' %}" alt="Adventure Sports in Nepal" />
+            <span class="vn-glass-card-badge"><i class="fa-solid fa-person-hiking me-1 text-warning"></i>Adventure</span>
+          </div>
+          <div class="vn-editorial-body">
+            <span class="lg-pill align-self-start" style="font-size: 0.75rem;">High-Altitude Adrenaline</span>
+            <h3 class="fw-bold mb-0" style="font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); color: var(--text-color);">
+              Daring Adventures to Experience
+            </h3>
+            <p class="text-muted mb-2" style="line-height: 1.75;">
+              Built for thrill-seekers: world-famous Himalayan trekking trails, roaring white-water rapids, deep-gorge bungee jumps, soaring tandem paragliding over Pokhara, and technical mountaineering.
+            </p>
+            <div>
+              <a href="{% url 'sport' %}" class="lg-btn lg-btn-accent">
+                <span>Explore Sports</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
           </div>
-          <div class="swiper-slide">
-            <div class="carousel-card-item">
-              <div class="carousel-img-wrapper"><img src="{% static 'images/mt2.jpg' %}" alt="Mount Everest" /></div>
-              <div class="carousel-label">Mount Everest (Sagarmatha)</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLAB 03: Curated Highlights Carousel -->
+  <section class="vn-slab" id="highlights-slab">
+    <div class="vn-slab-container">
+      <div class="vn-slab-header pour-reveal">
+        <div>
+          <span class="vn-slab-eyebrow">Remarkable Nepal</span>
+          <h2 class="vn-slab-title">Iconic Sights & Rare Wildlife</h2>
+        </div>
+        <div class="carousel-nav-group">
+          <button type="button" class="lg-swiper-arrow" id="swPrev" aria-label="Previous highlight">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button type="button" class="lg-swiper-arrow" id="swNext" aria-label="Next highlight">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="lg-surface carousel-slab-frame pour-reveal">
+        <div id="factsSwiper" class="swiper-container" style="overflow: hidden;">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="lg-surface lg-interactive carousel-card-glass" data-cursor-text="Drag or Click →">
+                <div class="carousel-thumb-box"><img src="{% static 'images/helicopter.jpg' %}" alt="Himalayan Flights" /></div>
+                <div class="carousel-caption-bar">
+                  <span class="fw-bold small" style="color: var(--text-color);">Himalayan Flights & Paragliding</span>
+                  <i class="fa-solid fa-plane-up text-warning"></i>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="carousel-card-item">
-              <div class="carousel-img-wrapper"><img src="{% static 'images/kumari.jpg' %}" alt="Living Goddess Kumari" /></div>
-              <div class="carousel-label">Living Goddess (Kumari)</div>
+            <div class="swiper-slide">
+              <div class="lg-surface lg-interactive carousel-card-glass" data-cursor-text="Drag or Click →">
+                <div class="carousel-thumb-box"><img src="{% static 'images/rhino2.jpg' %}" alt="One Horned Rhino" /></div>
+                <div class="carousel-caption-bar">
+                  <span class="fw-bold small" style="color: var(--text-color);">Asiatic One-Horned Rhino</span>
+                  <i class="fa-solid fa-paw text-warning"></i>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="carousel-card-item">
-              <div class="carousel-img-wrapper"><img src="{% static 'images/snow_leopard.jpg' %}" alt="Snow Leopard" /></div>
-              <div class="carousel-label">Elusive Snow Leopard</div>
+            <div class="swiper-slide">
+              <div class="lg-surface lg-interactive carousel-card-glass" data-cursor-text="Drag or Click →">
+                <div class="carousel-thumb-box"><img src="{% static 'images/polo-re.jpg' %}" alt="Elephant Polo" /></div>
+                <div class="carousel-caption-bar">
+                  <span class="fw-bold small" style="color: var(--text-color);">Elephant Polo Tournaments</span>
+                  <i class="fa-solid fa-trophy text-warning"></i>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="lg-surface lg-interactive carousel-card-glass" data-cursor-text="Drag or Click →">
+                <div class="carousel-thumb-box"><img src="{% static 'images/mt2.jpg' %}" alt="Mount Everest" /></div>
+                <div class="carousel-caption-bar">
+                  <span class="fw-bold small" style="color: var(--text-color);">Mount Everest (Sagarmatha)</span>
+                  <i class="fa-solid fa-mountain text-warning"></i>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="lg-surface lg-interactive carousel-card-glass" data-cursor-text="Drag or Click →">
+                <div class="carousel-thumb-box"><img src="{% static 'images/kumari.jpg' %}" alt="Living Goddess Kumari" /></div>
+                <div class="carousel-caption-bar">
+                  <span class="fw-bold small" style="color: var(--text-color);">Living Goddess (Kumari)</span>
+                  <i class="fa-solid fa-gopuram text-warning"></i>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="lg-surface lg-interactive carousel-card-glass" data-cursor-text="Drag or Click →">
+                <div class="carousel-thumb-box"><img src="{% static 'images/snow_leopard.jpg' %}" alt="Snow Leopard" /></div>
+                <div class="carousel-caption-bar">
+                  <span class="fw-bold small" style="color: var(--text-color);">Elusive Snow Leopard</span>
+                  <i class="fa-solid fa-snowflake text-warning"></i>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="swiper-btn swiper-btn-prev" id="swPrev"><i class="fa-solid fa-chevron-left"></i></div>
-      <div class="swiper-btn swiper-btn-next" id="swNext"><i class="fa-solid fa-chevron-right"></i></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Bottom Banner -->
-<div class="bottom-banner">
-  <div class="container">
-    <div class="col-lg-7 mx-auto text-center">
-      <h5 class="fw-bold text-uppercase mb-3" style="color: var(--primary-accent);">This is Nepal</h5>
-      <hr class="w-25 mx-auto mb-4" style="border-top: 2px solid var(--primary-accent);" />
-      <p class="lead" style="color: var(--text-muted); line-height: 1.8;">
-        Nepal boasts sheer diversity — from steamy tropical jungles in the Terai to the icy peaks of the world's highest mountains. Trekking, wildlife safaris, ancient monuments, and heartwarming Nepalese smiles await you.
-      </p>
+  <!-- SLAB 04: Horizon Invitation CTA -->
+  <section class="vn-slab" id="horizon-slab">
+    <div class="vn-slab-container">
+      <div class="lg-surface lg-interactive horizon-cta-slab pour-reveal">
+        <span class="vn-slab-eyebrow justify-content-center">This Is Nepal</span>
+        <h2 class="vn-slab-title mb-3">Ready for Your Himalayan Chapter?</h2>
+        <p class="vn-slab-subtitle mx-auto mb-4">
+          From steamy Terai jungles to the icy crown of the world — reserve mountain stays, share your captures in Visual Nepal, and plan your route with Zazman AI.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          {% if user.is_authenticated %}
+          <a href="{% url 'members' %}" class="lg-btn lg-btn-accent">
+            <i class="fa-solid fa-compass"></i> Open Explorer Basecamp
+          </a>
+          <a href="{% url 'hms:room_cat' %}" class="lg-btn">
+            <i class="fa-solid fa-hotel text-warning"></i> Browse Hotels
+          </a>
+          {% else %}
+          <a href="{% url 'register' %}" class="lg-btn lg-btn-accent">
+            <i class="fa-solid fa-user-plus"></i> Create Explorer Passport
+          </a>
+          <a href="{% url 'login' %}" class="lg-btn">
+            <i class="fa-solid fa-right-to-bracket text-warning"></i> Sign In
+          </a>
+          {% endif %}
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  new Swiper('#factsSwiper', {
-    slidesPerView: 1,
-    spaceBetween: 24,
-    loop: true,
-    autoplay: { delay: 2800, disableOnInteraction: false },
-    navigation: { nextEl: '#swNext', prevEl: '#swPrev' },
-    breakpoints: {
-      600:  { slidesPerView: 2, spaceBetween: 20 },
-      1000: { slidesPerView: 3, spaceBetween: 24 }
-    }
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('#factsSwiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: { delay: 3200, disableOnInteraction: false },
+      navigation: { nextEl: '#swNext', prevEl: '#swPrev' },
+      breakpoints: {
+        640: { slidesPerView: 2, spaceBetween: 20 },
+        1024: { slidesPerView: 3, spaceBetween: 24 }
+      }
+    });
   });
-});
 </script>
 {% endblock content %}

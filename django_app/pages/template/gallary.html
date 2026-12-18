@@ -1,303 +1,262 @@
 {% extends 'base.html' %}
 {% load static %}
+
 {% block content %}
 <style>
-  .gallery-hero {
-    background-image: linear-gradient(rgba(18, 18, 18, 0.75), rgba(18, 18, 18, 0.9)), url("{% static 'images/buddhaBg.jpg' %}");
-    height: 50vh;
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    text-align: center;
-    position: relative;
+  .gallery-hero-compact {
+    min-height: 70vh;
   }
 
-  .gallery-hero h1 {
-    font-size: 3.8rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 0.5rem;
-  }
-
-  /* Filter Navigation Bar */
-  .gallery-filter-bar {
+  .gallery-filter-dock {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
     flex-wrap: wrap;
-    margin-top: -30px;
-    z-index: 100;
-    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 12px 16px;
+    border-radius: 24px;
+    margin-bottom: 2.2rem;
+  }
+
+  .gallery-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .filter-pill {
-    background: var(--bg-card);
+    border: 1px solid var(--lg-border);
+    background: var(--lg-bg-subtle);
     color: var(--text-color);
-    border: 1px solid var(--border-color);
-    padding: 10px 24px;
-    border-radius: 30px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-  }
-
-  .filter-pill:hover, .filter-pill.active {
-    background: var(--primary-accent);
-    color: #ffffff;
-    border-color: var(--primary-accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(230, 81, 0, 0.35);
-  }
-
-  /* Ultra-Modern Gallery Card */
-  .modern-gallery-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    box-shadow: var(--card-shadow);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-
-  .modern-gallery-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
-  }
-
-  .gallery-img-container {
-    position: relative;
-    height: 300px;
-    overflow: hidden;
-    cursor: pointer;
-    background: var(--bg-body);
-  }
-
-  .gallery-img-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
-  }
-
-  .modern-gallery-card:hover .gallery-img-container img {
-    transform: scale(1.08);
-  }
-
-  .location-glass-badge {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    background: rgba(18, 18, 18, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #ffffff;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    z-index: 10;
-  }
-
-  .gallery-card-body {
-    padding: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-  }
-
-  .gallery-card-title {
-    font-size: 1.25rem;
+    padding: 8px 18px;
+    border-radius: 999px;
     font-weight: 700;
-    color: var(--text-color);
-    margin-bottom: 0.4rem;
-  }
-
-  .gallery-card-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .uploader-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     font-size: 0.85rem;
-    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--primary-accent);
+    transform: translateY(-1px);
+  }
+
+  .filter-pill.active {
+    background: linear-gradient(135deg, #e65100, #ff8f00);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 20px rgba(230, 81, 0, 0.38);
   }
 
   .like-btn {
-    background: transparent;
-    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--lg-bg-subtle);
+    border: 1px solid var(--lg-border);
     color: var(--text-muted);
-    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
   }
 
-  .like-btn.liked, .like-btn:hover {
-    color: #e53935;
-    transform: scale(1.15);
-  }
-
-  /* Glossy Backdrop Glassmorphism Modal Popup */
-  .gallery-modal .modal-dialog {
-    max-width: 900px;
+  .like-btn.liked,
+  .like-btn:hover {
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.45);
+    transform: scale(1.08);
   }
 
   .gallery-modal .modal-content {
-    background: rgba(18, 18, 18, 0.85) !important;
-    backdrop-filter: blur(25px) saturate(200%);
-    -webkit-backdrop-filter: blur(25px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--lg-bg-strong) !important;
+    backdrop-filter: var(--lg-blur-heavy);
+    -webkit-backdrop-filter: var(--lg-blur-heavy);
+    border: 1px solid var(--lg-border);
     border-radius: 28px;
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9);
-    color: #ffffff;
+    box-shadow: var(--lg-shadow-hover);
+    color: var(--text-color);
     overflow: hidden;
   }
 
-  .modal-backdrop.show {
-    background-color: rgba(0, 0, 0, 0.8) !important;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-  }
-
   .lightbox-img {
-    max-height: 70vh;
+    max-height: 68vh;
     width: 100%;
     object-fit: contain;
-    border-radius: 16px;
+    border-radius: 18px;
   }
 </style>
 
-<!-- Hero Section -->
-<div class="gallery-hero">
-  <div>
-    <h1>Visual Nepal</h1>
-    <p class="lead opacity-75">Explore community captures from across the Himalayas</p>
+<!-- HERO SLAB -->
+<section class="vn-hero-slab gallery-hero-compact">
+  <div class="vn-hero-bg" style="background-image: url('{% static 'images/buddhaBg.jpg' %}');"></div>
+  <div class="vn-hero-scrim"></div>
+
+  <div class="vn-slab-container d-flex flex-column justify-content-between" style="min-height: calc(70vh - 150px);">
+    <div class="vn-hero-center">
+      <div class="vn-hero-kicker mb-3">
+        <i class="fa-solid fa-camera-retro text-warning"></i>
+        <span>Community Photography · Across Nepal</span>
+      </div>
+      <h1 class="vn-hero-display" data-follow-text>Visual Nepal</h1>
+      <p class="vn-hero-lead">
+        Authentic frames captured by travelers — from golden Himalayan sunrises to intimate street festivals.
+      </p>
+    </div>
+
+    <div class="vn-hero-dock">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="lg-pill lg-pill-dark"><i class="fa-solid fa-images text-warning"></i> {{ querydata|length }} Captures</span>
+        {% if user.is_authenticated %}
+        <a href="{% url 'members' %}" class="lg-pill lg-pill-dark"><i class="fa-solid fa-cloud-arrow-up text-warning"></i> Share Your Photo</a>
+        {% endif %}
+      </div>
+      <a href="#gallery-slab" class="vn-pour-cue">
+        <span>Scroll to Pour</span>
+        <span class="vn-pour-droplet" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOLLOW TEXT KINETIC RIBBON -->
+<div class="vn-kinetic-ribbon" aria-hidden="true">
+  <div class="vn-kinetic-track" data-follow-ribbon="-1" data-ribbon-speed="0.28">
+    <span>Community Captures</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Mount Everest</span><span class="vn-ribbon-dot"></span>
+    <span>Chitwan Wildlife</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Kirtipur Heritage</span><span class="vn-ribbon-dot"></span>
+    <span>Annapurna Dawn</span><span class="vn-ribbon-dot"></span>
+    <span class="vn-ribbon-outline">Lhoshar Colors</span><span class="vn-ribbon-dot"></span>
+    <span>Community Captures</span><span class="vn-ribbon-dot"></span>
   </div>
 </div>
 
-<!-- Category Filter Pills -->
-<div class="container mb-5">
-  <div class="gallery-filter-bar">
-    <button class="filter-pill active" data-filter="all">All Photos</button>
-    <button class="filter-pill" data-filter="culture">Culture & Festivals</button>
-    <button class="filter-pill" data-filter="nature">Nature & Peaks</button>
-    <button class="filter-pill" data-filter="sports">Adventure Sports</button>
-  </div>
-</div>
-
-<!-- Main Gallery Grid (Rendering Authentic Database Photos) -->
-<div class="container pb-5">
-  <div class="row g-4" id="galleryGrid">
-    
-    <!-- All Photos from Database (querydata) -->
-    {% for data in querydata %}
-    <div class="col-lg-4 col-md-6 col-sm-12 gallery-item" data-category="{% if 'lhoshar' in data.title|lower or 'godess' in data.title|lower or 'temple' in data.title|lower or 'dsada' in data.title|lower or 'kirtipur' in data.title|lower %}culture{% elif 'rhino' in data.title|lower or 'everest' in data.title|lower or 'annapurna' in data.title|lower %}nature{% else %}all{% endif %}">
-      <div class="modern-gallery-card">
-        <div class="gallery-img-container" onclick="openLightbox('{{ data.file.url }}', '{{ data.description|escapejs }}', '{{ data.location|escapejs }}', '{{ data.user.username|escapejs }}', '{{ data.title|escapejs }}')">
-          <img src="{{ data.file.url }}" alt="{{ data.title }}" loading="lazy" />
-          <span class="location-glass-badge"><i class="fa-solid fa-location-dot me-1 text-warning"></i>{{ data.location }}</span>
+<!-- MODULAR SLAB STACK -->
+<div class="vn-slab-stack">
+  <section class="vn-slab" id="gallery-slab">
+    <div class="vn-slab-container">
+      <div class="vn-slab-header pour-reveal">
+        <div>
+          <span class="vn-slab-eyebrow">Photo Archive</span>
+          <h2 class="vn-slab-title">Community Captures</h2>
         </div>
-        <div class="gallery-card-body">
-          <h3 class="gallery-card-title">{{ data.title }}</h3>
-          <p class="small text-muted mb-2">{{ data.description|truncatewords:15 }}</p>
-          <div class="gallery-card-meta">
-            <div class="uploader-info">
-              <i class="fa-solid fa-user-circle fs-6"></i>
-              <span>By {{ data.user.username }}</span>
-            </div>
-            <button class="like-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i></button>
+        {% if user.is_authenticated %}
+        <a href="{% url 'members' %}" class="lg-btn lg-btn-accent">
+          <i class="fa-solid fa-plus"></i> Upload Capture
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Liquid Glass Filter Dock -->
+      <div class="lg-surface gallery-filter-dock pour-reveal">
+        <div class="gallery-pills-row">
+          <button class="filter-pill active" data-filter="all">All Photos</button>
+          <button class="filter-pill" data-filter="culture">Culture & Festivals</button>
+          <button class="filter-pill" data-filter="nature">Nature & Peaks</button>
+          <button class="filter-pill" data-filter="sports">Adventure Sports</button>
+        </div>
+        <span class="lg-pill"><i class="fa-solid fa-eye text-warning"></i> <span id="galleryVisibleCount">{{ querydata|length }}</span> Shown</span>
+      </div>
+
+      <!-- Auto-Adapting Liquid Glass Gallery Grid -->
+      <div class="vn-slab-grid" id="galleryGrid" data-pour-stagger>
+        {% for data in querydata %}
+        <article
+          class="lg-surface lg-interactive vn-glass-card pour-reveal gallery-item"
+          data-category="{% if 'lhoshar' in data.title|lower or 'godess' in data.title|lower or 'temple' in data.title|lower or 'dsada' in data.title|lower or 'kirtipur' in data.title|lower %}culture{% elif 'rhino' in data.title|lower or 'everest' in data.title|lower or 'annapurna' in data.title|lower or 'chovar' in data.title|lower %}nature{% else %}sports{% endif %}"
+          data-cursor-text="Open Frame →"
+        >
+          <div class="vn-glass-card-media" style="cursor: pointer;" onclick="openLightbox('{{ data.file.url }}', '{{ data.description|escapejs }}', '{{ data.location|escapejs }}', '{{ data.user.username|escapejs }}', '{{ data.title|escapejs }}')">
+            <img src="{{ data.file.url }}" alt="{{ data.title }}" loading="lazy" />
+            <span class="vn-glass-card-badge" style="left: auto; right: 12px;">
+              <i class="fa-solid fa-location-dot text-warning me-1"></i>{{ data.location }}
+            </span>
           </div>
+          <div class="vn-glass-card-body">
+            <h3 class="vn-glass-card-title">{{ data.title }}</h3>
+            <p class="vn-glass-card-desc">{{ data.description|truncatewords:16 }}</p>
+            <div class="vn-glass-card-footer">
+              <div class="d-flex align-items-center gap-2 small text-muted">
+                <span class="lg-user-mini-avatar" style="width:24px;height:24px;font-size:0.7rem;">{{ data.user.username|first|upper }}</span>
+                <span>By {{ data.user.username }}</span>
+              </div>
+              <button type="button" class="like-btn" onclick="toggleLike(this)" aria-label="Like photo">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+        {% empty %}
+        <div class="lg-surface p-5 text-center" style="grid-column: 1 / -1;">
+          <i class="fa-solid fa-images fa-3x text-warning mb-3 opacity-75"></i>
+          <h4 class="fw-bold" style="color: var(--text-color);">No Photos Found in Gallery</h4>
+          <p class="text-muted mb-0">Upload travel photos from Explorer Basecamp to populate Visual Nepal.</p>
         </div>
+        {% endfor %}
       </div>
     </div>
-    {% empty %}
-    <div class="col-12 text-center py-5">
-      <h4 class="text-muted">No photos found in gallery.</h4>
-    </div>
-    {% endfor %}
-
-  </div>
+  </section>
 </div>
 
-<!-- Glossy Glassmorphism Lightbox Modal -->
+<!-- Liquid Glass Lightbox Modal -->
 <div class="modal fade gallery-modal" id="lightboxModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold text-warning" id="modalTitle">Title</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="modal-header border-0 pb-0 px-4 pt-4">
+        <div>
+          <h5 class="modal-title fw-bold" id="modalTitle" style="color: var(--text-color);">Title</h5>
+          <small class="text-warning fw-bold" id="modalLocation"></small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body text-center py-3">
-        <img src="" id="modalImg" class="lightbox-img img-fluid shadow-lg mb-3" alt="Gallery Photo" />
-        <h6 class="text-warning mb-2" id="modalLocation"><i class="fa-solid fa-location-dot me-2"></i></h6>
-        <p class="lead mb-2 text-white-50" id="modalCaption"></p>
-        <small class="text-light opacity-75" id="modalUploader"></small>
+      <div class="modal-body text-center p-4">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="modalImg" class="lightbox-img img-fluid shadow-lg mb-3" alt="Gallery Photo" />
+        <p class="mb-2 text-muted" id="modalCaption"></p>
+        <small class="lg-pill" id="modalUploader"></small>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-  // Filter Pill Controller
   const filterPills = document.querySelectorAll('.filter-pill');
   const galleryItems = document.querySelectorAll('.gallery-item');
+  const galleryVisibleCount = document.getElementById('galleryVisibleCount');
 
-  filterPills.forEach(pill => {
+  filterPills.forEach((pill) => {
     pill.addEventListener('click', () => {
-      filterPills.forEach(p => p.classList.remove('active'));
+      filterPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
-
       const filter = pill.getAttribute('data-filter');
+      let shown = 0;
 
-      galleryItems.forEach(item => {
+      galleryItems.forEach((item) => {
         if (filter === 'all' || item.getAttribute('data-category') === filter) {
-          item.style.display = 'block';
+          item.style.display = '';
+          shown++;
         } else {
           item.style.display = 'none';
         }
       });
+      if (galleryVisibleCount) galleryVisibleCount.textContent = shown;
     });
   });
 
-  // Like Button Controller
   function toggleLike(btn) {
     btn.classList.toggle('liked');
     const icon = btn.querySelector('i');
-    if (btn.classList.contains('liked')) {
-      icon.className = 'fa-solid fa-heart';
-    } else {
-      icon.className = 'fa-regular fa-heart';
-    }
+    icon.className = btn.classList.contains('liked') ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
   }
 
-  // Lightbox Modal Trigger with Glossy Backdrop
   function openLightbox(imgSrc, caption, location, uploader, title) {
     document.getElementById('modalImg').src = imgSrc;
     document.getElementById('modalCaption').textContent = caption;
-    document.getElementById('modalLocation').innerHTML = `<i class="fa-solid fa-location-dot me-2"></i>${location}`;
+    document.getElementById('modalLocation').innerHTML = `<i class="fa-solid fa-location-dot me-1"></i>${location}`;
     document.getElementById('modalTitle').textContent = title || location;
-    document.getElementById('modalUploader').textContent = `Uploaded by ${uploader}`;
-
-    const modal = new bootstrap.Modal(document.getElementById('lightboxModal'));
-    modal.show();
+    document.getElementById('modalUploader').textContent = `Captured by ${uploader}`;
+    new bootstrap.Modal(document.getElementById('lightboxModal')).show();
   }
 </script>
 {% endblock content %}
