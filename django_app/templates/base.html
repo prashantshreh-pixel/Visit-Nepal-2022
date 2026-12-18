@@ -5,20 +5,25 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Visit Nepal 2022 - Discover the Himalayas</title>
-    <!-- -------------- Base CSS -------------- -->
-    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/pages.css' %}" />
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- -------------- Bootstrap & FontAwesome -------------- -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
+    <title>Visit Nepal 2022 — Discover the Himalayas</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
     <!-- Swiper CDN CSS & JS -->
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Base & Liquid Glass Design System -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/pages.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/liquid-glass.css' %}" />
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -29,107 +34,19 @@
         src: url("{% static 'fonts/Great Wishes.otf' %}");
       }
 
-      :root {
-        --bg-body: #ffffff;
-        --bg-card: #ffffff;
-        --text-color: #212529;
-        --text-muted: #6c757d;
-        --border-color: #e2e8f0;
-        --footer-bg: #121212;
-        --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-        --primary-accent: #e65100;
-      }
-
-      /* True Deep Dark Theme (Pure Black) */
-      [data-theme="dark"] {
-        --bg-body: #121212;
-        --bg-card: #1e1e1e;
-        --text-color: #f8fafc;
-        --text-muted: #a1a1aa;
-        --border-color: #2d2d2d;
-        --footer-bg: #050505;
-        --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
-        --primary-accent: #ff7961;
-      }
-
       body {
-        background-color: var(--bg-body);
-        color: var(--text-color);
-        font-family: 'Poppins', 'PT Sans', sans-serif;
-        transition: background-color 0.3s ease, color 0.3s ease;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         margin: 0;
         padding: 0;
+        transition: background-color 0.35s ease, color 0.35s ease;
       }
 
       main {
         flex: 1 0 auto;
       }
 
-      /* Sticky Transparent Header - Slides in on Scroll UP */
-      header.transparent-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 1000;
-        background: transparent;
-        transition: transform 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
-      }
-
-      header.transparent-header.nav-hidden {
-        transform: translateY(-100%);
-      }
-
-      header.transparent-header.nav-scrolled {
-        background: rgba(18, 18, 18, 0.72) !important;
-        backdrop-filter: blur(16px) saturate(180%);
-        -webkit-backdrop-filter: blur(16px) saturate(180%);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-      }
-
-      [data-theme="light"] header.transparent-header.nav-scrolled {
-        background: rgba(255, 255, 255, 0.88) !important;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      }
-
-      [data-theme="light"] header.transparent-header.nav-scrolled .nav-link {
-        color: #1a1a1a !important;
-        text-shadow: none;
-      }
-
-      [data-theme="light"] header.transparent-header.nav-scrolled .navbar-brand {
-        color: #1a1a1a !important;
-        text-shadow: none;
-      }
-
-      [data-theme="light"] header.transparent-header.nav-scrolled .btn-auth-login {
-        color: #1a1a1a !important;
-      }
-
-      [data-theme="light"] header.transparent-header.nav-scrolled .theme-toggle-btn {
-        background: rgba(0, 0, 0, 0.08);
-        border-color: rgba(0, 0, 0, 0.2);
-        color: #333;
-      }
-
-      .custom-navbar {
-        background: transparent !important;
-        padding: 1rem 2rem;
-      }
-
-      .navbar-brand {
-        font-family: "PT Sans", sans-serif;
-        font-size: 2.2rem;
-        font-weight: 700;
-        color: #ffffff !important;
-        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
-        text-decoration: none !important;
-      }
-
-      /* REMOVE ALL LINK UNDERLINES GLOBALLY */
       .nav-link, a {
         text-decoration: none !important;
       }
@@ -138,7 +55,6 @@
         display: none !important;
       }
 
-      /* CENTER NAVBAR LINKS PERFECTLY */
       .navbar-nav-centered {
         display: flex;
         justify-content: center;
@@ -146,144 +62,105 @@
         margin: 0 auto !important;
       }
 
-      .nav-link {
-        font-family: "PT Sans", sans-serif;
-        font-weight: 700;
-        font-size: 1.05rem;
-        color: #ffffff !important;
-        margin: 0 16px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
-        transition: all 0.3s ease;
-        text-decoration: none !important;
-      }
-
-      .nav-link:hover {
-        color: #ff9800 !important;
-        transform: translateY(-2px);
-        text-decoration: none !important;
-      }
-
       /* Right-Aligned Auth Area */
       .auth-nav-group {
         display: flex;
         align-items: center;
+        gap: 6px;
       }
 
       .btn-auth-login {
         color: #ffffff !important;
         font-weight: 600;
-        margin-right: 12px;
-        padding: 6px 16px;
-        border-radius: 20px;
+        font-size: 0.88rem;
+        padding: 7px 15px;
+        border-radius: 999px;
         transition: all 0.2s ease;
       }
 
       .btn-auth-login:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.16);
       }
 
       .btn-auth-signup {
-        background: #ff9800;
-        color: #121212 !important;
+        background: linear-gradient(135deg, #e65100, #ff9800);
+        color: #ffffff !important;
         font-weight: 700;
-        padding: 6px 20px;
-        border-radius: 20px;
-        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
-        transition: all 0.2s ease;
+        font-size: 0.88rem;
+        padding: 7px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 18px rgba(230, 81, 0, 0.4);
+        transition: all 0.25s ease;
       }
 
       .btn-auth-signup:hover {
-        background: #ffa726;
         transform: translateY(-1px);
+        filter: brightness(1.08);
       }
 
       /* Theme Toggle Button */
       .theme-toggle-btn {
-        background: rgba(0, 0, 0, 0.4);
-        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
         color: #ffffff;
-        width: 42px;
-        height: 42px;
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: all 0.3s ease;
-        margin-left: 15px;
+        transition: all 0.28s ease;
+        margin-left: 10px;
       }
 
       .theme-toggle-btn:hover {
-        background: rgba(255, 255, 255, 0.25);
-        transform: scale(1.1);
+        background: rgba(255, 152, 0, 0.28);
+        border-color: rgba(255, 176, 67, 0.6);
+        transform: scale(1.08);
       }
 
-      /* Seamless Transition Gradient for Hero Background */
-      #background {
-        position: relative;
-      }
-
-      #background::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 180px;
-        background: linear-gradient(to bottom, transparent 0%, var(--bg-body) 100%);
-        pointer-events: none;
-        z-index: 5;
-      }
-
-      /* Floating Scroll Controls (Top & Bottom Buttons - Hidden on Auth pages) */
+      /* Floating Scroll Controls */
       .scroll-controls-container {
         position: fixed;
-        left: 25px;
-        bottom: 25px;
+        left: 22px;
+        bottom: 24px;
         display: flex;
         flex-direction: column;
         gap: 10px;
-        z-index: 9999;
+        z-index: 999;
       }
 
       .scroll-nav-btn {
         width: 44px;
         height: 44px;
         border-radius: 50%;
-        background: rgba(18, 18, 18, 0.75);
-        backdrop-filter: blur(8px);
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.2);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.1rem;
+        font-size: 1rem;
         cursor: pointer;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-        transition: all 0.3s ease;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .scroll-nav-btn:hover {
-        background: #ff9800;
-        color: #121212;
         transform: scale(1.1);
-        border-color: #ff9800;
       }
 
       /* Glossy Glassmorphism Modal Backdrop */
       .modal-backdrop.show {
-        background-color: rgba(0, 0, 0, 0.8) !important;
-        backdrop-filter: blur(16px) saturate(180%);
+        background-color: rgba(5, 8, 14, 0.72) !important;
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
       }
 
-      /* ── 5-Second Modern Floating Toast Notifications ── */
+      /* 5-Second Floating Toast Notifications */
       .toast-messages-container {
         position: fixed;
-        top: 25px;
-        right: 25px;
-        z-index: 999999;
+        top: 86px;
+        right: 24px;
+        z-index: 99999;
         display: flex;
         flex-direction: column;
         gap: 12px;
@@ -292,87 +169,34 @@
 
       .custom-toast-notification {
         pointer-events: auto;
-        min-width: 320px;
-        max-width: 420px;
-        background: rgba(20, 20, 20, 0.92);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-radius: 16px;
+        min-width: 310px;
+        max-width: 400px;
+        border-radius: 18px;
         padding: 14px 18px;
         color: #ffffff;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
         display: flex;
         align-items: flex-start;
         gap: 12px;
         position: relative;
         overflow: hidden;
         animation: toastSlideIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
-        border: 1px solid rgba(255, 255, 255, 0.15);
       }
 
-      .toast-success {
-        border-left: 5px solid #10b981;
-      }
-      .toast-success .toast-icon {
-        color: #10b981;
-      }
+      .toast-success { border-left: 4px solid #10b981 !important; }
+      .toast-success .toast-icon { color: #10b981; }
+      .toast-error { border-left: 4px solid #ef4444 !important; }
+      .toast-error .toast-icon { color: #ef4444; }
+      .toast-warning { border-left: 4px solid #f59e0b !important; }
+      .toast-warning .toast-icon { color: #f59e0b; }
+      .toast-info { border-left: 4px solid #38bdf8 !important; }
+      .toast-info .toast-icon { color: #38bdf8; }
 
-      .toast-error {
-        border-left: 5px solid #ef4444;
-      }
-      .toast-error .toast-icon {
-        color: #ef4444;
-      }
-
-      .toast-warning {
-        border-left: 5px solid #f59e0b;
-      }
-      .toast-warning .toast-icon {
-        color: #f59e0b;
-      }
-
-      .toast-info {
-        border-left: 5px solid #3b82f6;
-      }
-      .toast-info .toast-icon {
-        color: #3b82f6;
-      }
-
-      .toast-icon {
-        font-size: 1.3rem;
-        margin-top: 2px;
-      }
-
-      .toast-content {
-        flex: 1;
-      }
-
-      .toast-title {
-        font-weight: 700;
-        font-size: 0.95rem;
-        margin-bottom: 2px;
-      }
-
-      .toast-msg {
-        font-size: 0.88rem;
-        color: #e5e7eb;
-        line-height: 1.4;
-      }
-
-      .toast-close-btn {
-        background: none;
-        border: none;
-        color: #9ca3af;
-        cursor: pointer;
-        font-size: 1rem;
-        padding: 0;
-        line-height: 1;
-        transition: color 0.2s;
-      }
-
-      .toast-close-btn:hover {
-        color: #ffffff;
-      }
+      .toast-icon { font-size: 1.25rem; margin-top: 2px; }
+      .toast-content { flex: 1; }
+      .toast-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
+      .toast-msg { font-size: 0.86rem; color: #e5e7eb; line-height: 1.4; }
+      .toast-close-btn { background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 1rem; padding: 0; }
+      .toast-close-btn:hover { color: #ffffff; }
 
       .toast-progress-bar {
         position: absolute;
@@ -382,76 +206,58 @@
         width: 100%;
         animation: toastProgress 5s linear forwards;
       }
-
-      .toast-success .toast-progress-bar {
-        background: #10b981;
-      }
-      .toast-error .toast-progress-bar {
-        background: #ef4444;
-      }
-      .toast-warning .toast-progress-bar {
-        background: #f59e0b;
-      }
-      .toast-info .toast-progress-bar {
-        background: #3b82f6;
-      }
+      .toast-success .toast-progress-bar { background: #10b981; }
+      .toast-error .toast-progress-bar { background: #ef4444; }
+      .toast-warning .toast-progress-bar { background: #f59e0b; }
+      .toast-info .toast-progress-bar { background: #38bdf8; }
 
       @keyframes toastSlideIn {
         from { opacity: 0; transform: translateX(100%); }
         to { opacity: 1; transform: translateX(0); }
       }
-
       @keyframes toastFadeOut {
         from { opacity: 1; transform: translateX(0); }
         to { opacity: 0; transform: translateX(100%); }
       }
-
       @keyframes toastProgress {
         from { width: 100%; }
         to { width: 0%; }
       }
 
-      /* Floating Bottom-Right Chatbot Launcher Button & Popup */
+      /* Floating Bottom-Right Chatbot Launcher & Popup */
       .chatbot-widget-btn {
         position: fixed;
-        bottom: 25px;
-        right: 25px;
-        width: 60px;
-        height: 60px;
+        bottom: 24px;
+        right: 24px;
+        width: 58px;
+        height: 58px;
         border-radius: 50%;
         background: linear-gradient(135deg, #e65100, #ff9800);
         color: #ffffff;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.8rem;
-        box-shadow: 0 8px 25px rgba(230, 81, 0, 0.5);
+        font-size: 1.55rem;
         cursor: pointer;
-        z-index: 9999;
-        transition: all 0.3s ease;
-        border: 2px solid #ffffff;
+        z-index: 999;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .chatbot-widget-btn:hover {
-        transform: scale(1.1) rotate(5deg);
-        box-shadow: 0 12px 30px rgba(230, 81, 0, 0.7);
+        transform: scale(1.09) rotate(4deg);
       }
 
       .chatbot-popup-box {
         position: fixed;
-        bottom: 95px;
-        right: 25px;
-        width: 380px;
-        height: 520px;
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 20px;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-        z-index: 9998;
+        bottom: 94px;
+        right: 24px;
+        width: min(380px, calc(100vw - 32px));
+        height: 510px;
+        z-index: 998;
         display: none;
         flex-direction: column;
         overflow: hidden;
-        animation: popUp 0.3s ease forwards;
+        animation: popUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .chatbot-popup-box.active {
@@ -459,75 +265,70 @@
       }
 
       @keyframes popUp {
-        from { opacity: 0; transform: translateY(20px) scale(0.95); }
+        from { opacity: 0; transform: translateY(18px) scale(0.95); }
         to { opacity: 1; transform: translateY(0) scale(1); }
       }
 
       .chatbot-popup-header {
-        background: #1e1e1e;
         color: #ffffff;
-        padding: 12px 20px;
+        padding: 14px 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid #2d2d2d;
       }
 
       .chatbot-messages-list {
         flex: 1;
-        padding: 15px;
+        padding: 16px;
         overflow-y: auto;
         display: flex;
         flex-direction: column;
         gap: 12px;
-        background: var(--bg-body);
       }
 
       .chat-msg {
-        max-width: 80%;
+        max-width: 82%;
         padding: 10px 14px;
         border-radius: 16px;
-        font-size: 0.9rem;
+        font-size: 0.89rem;
         line-height: 1.5;
         word-wrap: break-word;
       }
 
       .chat-msg.bot {
         align-self: flex-start;
-        background: var(--bg-card);
+        background: var(--lg-bg-subtle);
         color: var(--text-color);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--lg-border);
         border-bottom-left-radius: 4px;
       }
 
       .chat-msg.user {
         align-self: flex-end;
-        background: var(--primary-accent);
+        background: linear-gradient(135deg, #e65100, #ff9800);
         color: #ffffff;
         border-bottom-right-radius: 4px;
       }
 
       .chatbot-input-area {
         padding: 12px;
-        background: var(--bg-card);
-        border-top: 1px solid var(--border-color);
         display: flex;
         gap: 8px;
       }
 
       .chatbot-input-area input {
         flex: 1;
-        background: var(--bg-body);
+        background: var(--lg-input-bg);
         color: var(--text-color);
-        border: 1px solid var(--border-color);
-        border-radius: 20px;
-        padding: 8px 16px;
-        font-size: 0.9rem;
+        border: 1px solid var(--lg-border);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 0.88rem;
         outline: none;
       }
 
       .chatbot-input-area button {
-        background: var(--primary-accent);
+        background: linear-gradient(135deg, #e65100, #ff9800);
         color: #ffffff;
         border: none;
         width: 38px;
@@ -539,21 +340,35 @@
         cursor: pointer;
       }
 
-      /* Modern Footer Styling */
+      /* Modern Liquid-Trimmed Footer */
       .site-footer {
         background: var(--footer-bg);
-        color: #a1a1aa;
-        padding-top: 4rem;
+        color: #9aa5b8;
+        padding-top: 4.5rem;
         margin-top: auto;
-        border-top: 1px solid var(--border-color);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .site-footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 15%;
+        right: 15%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 152, 0, 0.5), rgba(56, 189, 248, 0.4), transparent);
       }
 
       .site-footer h5 {
+        font-family: var(--font-display);
         color: #ffffff;
-        font-weight: 600;
-        margin-bottom: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.4rem;
         position: relative;
-        padding-bottom: 0.5rem;
+        padding-bottom: 0.55rem;
+        font-size: 1.08rem;
       }
 
       .site-footer h5::after {
@@ -561,9 +376,10 @@
         position: absolute;
         bottom: 0;
         left: 0;
-        width: 35px;
+        width: 34px;
         height: 2px;
-        background: var(--primary-accent);
+        border-radius: 2px;
+        background: linear-gradient(90deg, #ff7a33, #ffb043);
       }
 
       .footer-links {
@@ -573,18 +389,17 @@
       }
 
       .footer-links li {
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.65rem;
       }
 
       .footer-links a {
-        color: #a1a1aa;
-        text-decoration: none !important;
+        color: #9aa5b8;
         transition: color 0.2s ease, padding-left 0.2s ease;
       }
 
       .footer-links a:hover {
         color: #ffffff;
-        padding-left: 4px;
+        padding-left: 5px;
       }
 
       .social-icon-btn {
@@ -594,30 +409,46 @@
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         color: #ffffff;
         margin-right: 8px;
-        transition: all 0.3s ease;
-        text-decoration: none !important;
+        transition: all 0.28s ease;
       }
 
       .social-icon-btn:hover {
-        background: var(--primary-accent);
+        background: linear-gradient(135deg, #e65100, #ff9800);
+        border-color: rgba(255, 255, 255, 0.4);
         color: #ffffff;
         transform: translateY(-3px);
       }
 
       .footer-copyright {
-        background: rgba(0, 0, 0, 0.5);
-        padding: 1.5rem 0;
-        margin-top: 3rem;
-        font-size: 0.9rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(0, 0, 0, 0.42);
+        padding: 1.4rem 0;
+        margin-top: 3.5rem;
+        font-size: 0.88rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
       }
     </style>
   </head>
   <body>
-    <!-- ── 5-Second Modern Toast Notification Container ── -->
+    <!-- Ambient Himalayan Atmospheric Mesh for Liquid Glass Refraction -->
+    <div class="vn-ambient-canvas" aria-hidden="true">
+      <div class="vn-ambient-orb orb-a"></div>
+      <div class="vn-ambient-orb orb-b"></div>
+      <div class="vn-ambient-orb orb-c"></div>
+    </div>
+
+    <!-- Top Liquid Pour Scroll Progress Stream -->
+    <div class="vn-pour-progress" aria-hidden="true">
+      <div class="vn-pour-progress-bar"></div>
+    </div>
+
+    <!-- Floating Cursor-Follow Glass Pill (Desktop) -->
+    <div class="vn-cursor-pill" id="vnCursorPill" aria-hidden="true">Explore →</div>
+
+    <!-- 5-Second Floating Liquid Glass Toast Container -->
     <div class="toast-messages-container" id="toastContainer">
       {% if messages %}
         {% for message in messages %}
@@ -642,7 +473,7 @@
             </div>
             <div class="toast-msg">{{ message }}</div>
           </div>
-          <button type="button" class="toast-close-btn" onclick="dismissToast('toast-msg-{{ forloop.counter }}')">
+          <button type="button" class="toast-close-btn" onclick="dismissToast('toast-msg-{{ forloop.counter }}')" aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
           </button>
           <div class="toast-progress-bar"></div>
@@ -651,14 +482,17 @@
       {% endif %}
     </div>
 
-    <!-- -------------- Transparent Navigation Bar (Centered) -------------- -->
-    <header class="transparent-header" id="mainHeader">
-      <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
-        <div class="container-fluid px-5">
-          <!-- Brand Logo Left -->
-          <a class="navbar-brand" href="{% url 'explore' %}">Visit Nepal 2022</a>
+    <!-- Floating Liquid Glass Navigation Capsule -->
+    <header class="transparent-header {% if request.resolver_match.url_name == 'members' or request.resolver_match.url_name == 'post' or request.resolver_match.url_name == 'post_view' or request.resolver_match.url_name == 'room_seperate' or request.resolver_match.url_name == 'room_seperate_slash' %}nav-solid{% endif %}" id="mainHeader">
+      <nav class="navbar navbar-expand-lg navbar-dark lg-nav-capsule">
+        <div class="container-fluid px-2 px-md-3">
+          <a class="navbar-brand" href="{% url 'explore' %}">
+            <span class="vn-brand-mark"><i class="fa-solid fa-mountain-sun"></i></span>
+            <span>Visit Nepal</span>
+          </a>
+
           <button
-            class="navbar-toggler"
+            class="navbar-toggler border-0"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#navbarSupportedContent"
@@ -668,38 +502,51 @@
           >
             <span class="navbar-toggler-icon"></span>
           </button>
-          
+
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <!-- Centered Nav Menu -->
             <ul class="navbar-nav navbar-nav-centered mb-2 mb-lg-0">
-              <li class="nav-item"><a class="nav-link" href="{% url 'explore' %}">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="{% url 'culture' %}">Culture</a></li>
-              <li class="nav-item"><a class="nav-link" href="{% url 'natural' %}">Nature</a></li>
-              <li class="nav-item"><a class="nav-link" href="{% url 'sport' %}">Sports</a></li>
-              <li class="nav-item"><a class="nav-link" href="{% url 'gallary' %}">Gallery</a></li>
-              
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'explore' %}active{% endif %}" href="{% url 'explore' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'culture' %}active{% endif %}" href="{% url 'culture' %}">Culture</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'natural' %}active{% endif %}" href="{% url 'natural' %}">Nature</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'sport' %}active{% endif %}" href="{% url 'sport' %}">Sports</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'gallary' %}active{% endif %}" href="{% url 'gallary' %}">Gallery</a>
+              </li>
               {% if user.is_authenticated %}
-              <li class="nav-item"><a class="nav-link text-warning" href="{% url 'hms:room_cat' %}"><i class="fa-solid fa-hotel me-1"></i>Hotels</a></li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'room_cat' or request.resolver_match.url_name == 'room_cat_slash' or request.resolver_match.url_name == 'room_seperate' %}active{% endif %}" href="{% url 'hms:room_cat' %}">
+                  <i class="fa-solid fa-hotel me-1"></i>Hotels
+                </a>
+              </li>
               {% endif %}
             </ul>
 
-            <!-- Right-Aligned User Auth & Theme Switch -->
-            <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center justify-content-end gap-1 mt-2 mt-lg-0">
               {% if user.is_authenticated %}
               <div class="dropdown">
                 <a
-                  class="btn btn-outline-warning text-white px-3 dropdown-toggle"
+                  class="lg-user-pill dropdown-toggle"
                   href="#"
                   role="button"
                   id="userDropdown"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
-                  <i class="fa-solid fa-user-circle me-1"></i>{{ user.username }}
+                  <span class="lg-user-mini-avatar">{{ user.username|first|upper }}</span>
+                  <span>{{ user.username }}</span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
-                  <li><a class="dropdown-item" href="{% url 'members' %}"><i class="fa-solid fa-gauge me-2"></i>My Dashboard</a></li>
-                  <li><hr class="dropdown-divider" /></li>
+                <ul class="dropdown-menu dropdown-menu-end lg-dropdown-menu" aria-labelledby="userDropdown">
+                  <li><a class="dropdown-item" href="{% url 'members' %}"><i class="fa-solid fa-compass me-2 text-warning"></i>Explorer Basecamp</a></li>
+                  <li><a class="dropdown-item" href="{% url 'hms:room_cat' %}"><i class="fa-solid fa-hotel me-2 text-warning"></i>Book a Stay</a></li>
+                  <li><hr class="dropdown-divider opacity-25" /></li>
                   <li><a class="dropdown-item text-danger" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket me-2"></i>Log Out</a></li>
                 </ul>
               </div>
@@ -710,7 +557,7 @@
               </div>
               {% endif %}
 
-              <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+              <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
                 <i class="fa-solid fa-moon" id="themeIcon"></i>
               </button>
             </div>
@@ -719,24 +566,24 @@
       </nav>
     </header>
 
-    <!-- -------------- Page Body Content -------------- -->
+    <!-- Page Body Content -->
     <main>
       {% block content %}{% endblock content %}
     </main>
 
-    <!-- Floating Scroll Controls (Top & Bottom Buttons - Hidden on Auth pages) -->
+    <!-- Floating Liquid Glass Scroll Controls -->
     {% if request.path != '/login/' and request.path != '/register/' %}
     <div class="scroll-controls-container">
-      <button class="scroll-nav-btn" id="scrollTopBtn" title="Scroll to Top">
+      <button class="scroll-nav-btn" id="scrollTopBtn" title="Scroll to Top" aria-label="Scroll to top">
         <i class="fa-solid fa-arrow-up"></i>
       </button>
-      <button class="scroll-nav-btn" id="scrollBottomBtn" title="Scroll to Bottom">
+      <button class="scroll-nav-btn" id="scrollBottomBtn" title="Scroll to Bottom" aria-label="Scroll to bottom">
         <i class="fa-solid fa-arrow-down"></i>
       </button>
     </div>
     {% endif %}
 
-    <!-- -------------- Floating Bottom-Right Chatbot (HIDDEN on Login/Register) -------------- -->
+    <!-- Floating Bottom-Right Chatbot -->
     {% if request.path != '/login/' and request.path != '/register/' %}
     <div class="chatbot-widget-btn" id="chatbotWidgetBtn" title="Chat with Zazman AI Bot">
       <i class="fa-solid fa-robot"></i>
@@ -748,10 +595,10 @@
           <i class="fa-solid fa-robot text-warning me-2 fs-5"></i>
           <div>
             <h6 class="mb-0 fw-bold">Visit Nepal Assistant</h6>
-            <small class="text-success" style="font-size: 0.75rem;">● Online (Rasa AI)</small>
+            <small class="text-success" style="font-size: 0.74rem;">● Online (Rasa AI)</small>
           </div>
         </div>
-        <button type="button" class="btn-close btn-close-white" id="closeChatbotBtn"></button>
+        <button type="button" class="btn-close btn-close-white" id="closeChatbotBtn" aria-label="Close chat"></button>
       </div>
       <div class="chatbot-messages-list" id="chatbotMsgList">
         <div class="chat-msg bot">
@@ -760,32 +607,30 @@
       </div>
       <div class="chatbot-input-area">
         <input type="text" id="chatbotInput" placeholder="Ask about places, hotels, trekking..." />
-        <button type="button" id="chatbotSendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        <button type="button" id="chatbotSendBtn" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
       </div>
     </div>
     {% endif %}
 
-    <!-- -------------- Redesigned Footer -------------- -->
+    <!-- Footer -->
     {% block footer %}
     <footer class="site-footer">
       <div class="container">
         <div class="row g-4">
-          <!-- Column 1: About -->
           <div class="col-lg-4 col-md-6">
             <h5>Visit Nepal 2022</h5>
-            <p class="small">
+            <p class="small" style="line-height: 1.75;">
               Explore the breathtaking beauty of Nepal — from the world's highest Himalayan peaks and ancient heritage sites to vibrant cultures and thrilling adventure sports.
             </p>
             <div class="mt-3">
-              <a href="#" class="social-icon-btn"><i class="fab fa-facebook-f"></i></a>
-              <a href="#" class="social-icon-btn"><i class="fab fa-twitter"></i></a>
-              <a href="#" class="social-icon-btn"><i class="fab fa-instagram"></i></a>
-              <a href="#" class="social-icon-btn"><i class="fab fa-youtube"></i></a>
-              <a href="#" class="social-icon-btn"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
             </div>
           </div>
 
-          <!-- Column 2: Navigation Links -->
           <div class="col-lg-3 col-md-6">
             <h5>Explore Destinations</h5>
             <ul class="footer-links small">
@@ -797,13 +642,12 @@
             </ul>
           </div>
 
-          <!-- Column 3: Travel Services -->
           <div class="col-lg-2 col-md-6">
             <h5>Travel Services</h5>
             <ul class="footer-links small">
               {% if user.is_authenticated %}
               <li><a href="{% url 'hms:room_cat' %}"><i class="fa-solid fa-chevron-right me-2 small text-warning"></i>Hotel & Room Booking</a></li>
-              <li><a href="{% url 'members' %}"><i class="fa-solid fa-chevron-right me-2 small text-warning"></i>Upload Travel Photos</a></li>
+              <li><a href="{% url 'members' %}"><i class="fa-solid fa-chevron-right me-2 small text-warning"></i>Explorer Basecamp</a></li>
               {% else %}
               <li><a href="{% url 'login' %}"><i class="fa-solid fa-chevron-right me-2 small text-warning"></i>User Login</a></li>
               <li><a href="{% url 'register' %}"><i class="fa-solid fa-chevron-right me-2 small text-warning"></i>Register Account</a></li>
@@ -811,17 +655,15 @@
             </ul>
           </div>
 
-          <!-- Column 4: Tourist Helpline -->
           <div class="col-lg-3 col-md-6">
             <h5>Tourist Support</h5>
             <p class="small mb-2"><i class="fa-solid fa-phone me-2 text-warning"></i>Tourist Police Hotline: +977-1-4247041</p>
             <p class="small mb-2"><i class="fa-solid fa-envelope me-2 text-warning"></i>Info: info@visitnepal2022.com</p>
-            <p class="small"><i class="fa-solid fa-location-dot me-2 text-warning"></i>Nepal Tourism Board, Bhrikutimandip, Kathmandu</p>
+            <p class="small"><i class="fa-solid fa-location-dot me-2 text-warning"></i>Nepal Tourism Board, Bhrikutimandap, Kathmandu</p>
           </div>
         </div>
       </div>
 
-      <!-- Copyright Bar -->
       <div class="footer-copyright text-center">
         <div class="container">
           <p class="mb-0">
@@ -832,72 +674,65 @@
     </footer>
     {% endblock footer %}
 
-    <!-- -------------- Dark / Light Mode, Scroll UP Navbar, Toast & Chatbot Script -------------- -->
+    <!-- Theme, Header, Scroll, Toast & Chatbot Controller -->
     <script>
-      // 1. Theme Toggle Logic
       const themeToggleBtn = document.getElementById('themeToggleBtn');
       const themeIcon = document.getElementById('themeIcon');
 
       function setTheme(theme) {
         if (theme === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          themeIcon.className = 'fa-solid fa-sun text-warning';
+          if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-warning';
           localStorage.setItem('theme', 'dark');
         } else {
           document.documentElement.setAttribute('data-theme', 'light');
-          themeIcon.className = 'fa-solid fa-moon';
+          if (themeIcon) themeIcon.className = 'fa-solid fa-moon';
           localStorage.setItem('theme', 'light');
         }
       }
 
-      const savedTheme = localStorage.getItem('theme') || 
+      const savedTheme = localStorage.getItem('theme') ||
         (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       setTheme(savedTheme);
 
-      themeToggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        setTheme(currentTheme === 'dark' ? 'light' : 'dark');
-      });
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const currentTheme = document.documentElement.getAttribute('data-theme');
+          setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+      }
 
-      // 2. Scroll UP to Show Header Navbar Logic
+      // Smart Auto-Hide / Scroll-Up Reveal Navbar
       let lastScrollTop = 0;
       const mainHeader = document.getElementById('mainHeader');
 
-      window.addEventListener('scroll', function() {
-        let st = window.pageYOffset || document.documentElement.scrollTop;
-        if (st > 100) {
+      window.addEventListener('scroll', function () {
+        if (!mainHeader) return;
+        const st = window.pageYOffset || document.documentElement.scrollTop;
+        if (st > 80) {
           mainHeader.classList.add('nav-scrolled');
-          if (st > lastScrollTop) {
-            // Scrolling DOWN -> Hide navbar
+          if (st > lastScrollTop && st > 180) {
             mainHeader.classList.add('nav-hidden');
           } else {
-            // Scrolling UP -> Reveal navbar
             mainHeader.classList.remove('nav-hidden');
           }
         } else {
-          // At top of page -> transparent header
           mainHeader.classList.remove('nav-scrolled', 'nav-hidden');
         }
         lastScrollTop = st <= 0 ? 0 : st;
-      }, false);
+      }, { passive: true });
 
-      // 3. Scroll to Top and Scroll to Bottom Controls
+      // Scroll to Top & Bottom
       const scrollTopBtn = document.getElementById('scrollTopBtn');
       const scrollBottomBtn = document.getElementById('scrollBottomBtn');
-
       if (scrollTopBtn) {
-        scrollTopBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       }
-
       if (scrollBottomBtn) {
-        scrollBottomBtn.addEventListener('click', () => {
-          window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-        });
+        scrollBottomBtn.addEventListener('click', () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
       }
 
-      // 4. Toast Notifications 5-Second Dismiss Controller
+      // 5-Second Toast Auto-Dismiss
       function dismissToast(toastId) {
         const toast = document.getElementById(toastId);
         if (toast) {
@@ -907,18 +742,17 @@
       }
 
       document.addEventListener('DOMContentLoaded', () => {
-        const toasts = document.querySelectorAll('.custom-toast-notification');
-        toasts.forEach(toast => {
+        document.querySelectorAll('.custom-toast-notification').forEach((toast) => {
           setTimeout(() => {
             if (toast && toast.parentElement) {
               toast.style.animation = 'toastFadeOut 0.4s ease forwards';
               setTimeout(() => { toast.remove(); }, 400);
             }
-          }, 5000); // Exact 5 seconds duration
+          }, 5000);
         });
       });
 
-      // 5. Interactive Chatbot REST Client
+      // Interactive Chatbot REST Client
       const chatbotWidgetBtn = document.getElementById('chatbotWidgetBtn');
       const chatbotPopupBox = document.getElementById('chatbotPopupBox');
       const closeChatbotBtn = document.getElementById('closeChatbotBtn');
@@ -926,19 +760,15 @@
       const chatbotInput = document.getElementById('chatbotInput');
       const chatbotSendBtn = document.getElementById('chatbotSendBtn');
 
-      if (chatbotWidgetBtn) {
+      if (chatbotWidgetBtn && chatbotPopupBox) {
         chatbotWidgetBtn.addEventListener('click', () => {
           chatbotPopupBox.classList.toggle('active');
-          if (chatbotPopupBox.classList.contains('active') && chatbotInput) {
-            chatbotInput.focus();
-          }
+          if (chatbotPopupBox.classList.contains('active') && chatbotInput) chatbotInput.focus();
         });
       }
 
-      if (closeChatbotBtn) {
-        closeChatbotBtn.addEventListener('click', () => {
-          chatbotPopupBox.classList.remove('active');
-        });
+      if (closeChatbotBtn && chatbotPopupBox) {
+        closeChatbotBtn.addEventListener('click', () => chatbotPopupBox.classList.remove('active'));
       }
 
       function appendMessage(text, sender) {
@@ -964,14 +794,10 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ sender: 'user_session', message: text })
           });
-
           if (!response.ok) throw new Error('Rasa offline');
-
           const data = await response.json();
           if (data && data.length > 0) {
-            data.forEach(item => {
-              if (item.text) appendMessage(item.text, 'bot');
-            });
+            data.forEach((item) => { if (item.text) appendMessage(item.text, 'bot'); });
           } else {
             appendMessage("I couldn't find an answer to that. Try asking about Kathmandu, Pokhara, heritage sites, or trekking!", 'bot');
           }
@@ -987,5 +813,8 @@
         });
       }
     </script>
+
+    <!-- Liquid Motion Engine (Pour Scroll, Follow Text, Glass Glint) -->
+    <script src="{% static 'js/liquid-motion.js' %}"></script>
   </body>
 </html>

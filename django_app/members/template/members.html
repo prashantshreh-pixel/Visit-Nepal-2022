@@ -3,274 +3,1032 @@
 
 {% block content %}
 <style>
-  .members-page-wrapper {
-    background: var(--bg-body);
+  .basecamp-shell {
+    position: relative;
     min-height: 100vh;
-    padding-top: 110px;
-    padding-bottom: 80px;
+    padding: 112px 0 90px;
+    overflow: hidden;
   }
 
-  .dashboard-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 2.2rem;
-    box-shadow: var(--card-shadow);
+  /* Subtle Himalayan Topographic Contour Backdrop */
+  .topo-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cg fill='none' stroke='%23ff9800' stroke-width='1.1'%3E%3Cpath d='M-50 420 Q120 310 260 390 T580 350 T860 410'/%3E%3Cpath d='M-50 360 Q140 230 290 320 T610 270 T860 340'/%3E%3Cpath d='M-50 300 Q170 160 320 250 T640 200 T860 270'/%3E%3Cpath d='M-50 240 Q200 100 350 180 T660 130 T860 200'/%3E%3Cpath d='M-50 480 Q150 390 310 460 T620 430 T860 490'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 920px auto;
+    background-repeat: repeat;
+  }
+
+  .basecamp-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 2rem);
+  }
+
+  /* Top Welcome Bar */
+  .basecamp-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
     margin-bottom: 2rem;
-    transition: transform 0.3s ease;
   }
 
-  .user-badge-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.2rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .user-large-avatar {
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #e65100, #ff9800);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    font-weight: 800;
-    box-shadow: 0 6px 18px rgba(230, 81, 0, 0.35);
-  }
-
-  .profile-info-table td {
-    padding: 8px 12px;
-    color: var(--text-color);
-    border: none;
-  }
-
-  .profile-info-table td:first-child {
-    font-weight: 600;
-    color: var(--text-muted);
-    width: 35%;
-  }
-
-  .btn-gradient-pill {
-    background: linear-gradient(135deg, #e65100, #ff9800);
-    color: #ffffff !important;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 25px;
-    font-weight: 700;
+  .basecamp-greeting-tag {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--primary-accent);
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 15px rgba(230, 81, 0, 0.3);
+    margin-bottom: 0.45rem;
   }
 
-  .btn-gradient-pill:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(230, 81, 0, 0.5);
+  .basecamp-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0;
+    color: var(--text-color);
   }
 
-  .booking-item-card {
-    background: var(--bg-body);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 1.5rem;
-    margin-bottom: 1.2rem;
+  .live-clock-pill {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 9px 16px;
+  }
+
+  .live-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+    display: inline-block;
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ─── HERO BENTO ROW: Explorer Passport + 2x2 Telemetry ─── */
+  .basecamp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 991.98px) {
+    .basecamp-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Unique Signature Card: Himalayan Explorer Passport */
+  .passport-card {
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255, 152, 0, 0.22), transparent 46%),
+      radial-gradient(circle at 10% 92%, rgba(56, 189, 248, 0.16), transparent 45%),
+      var(--lg-bg-strong);
+    transition: transform 0.25s ease, box-shadow 0.35s ease;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    gap: 1.6rem;
+  }
+
+  .passport-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px dashed var(--lg-divider);
+  }
+
+  .passport-serial {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .passport-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 122, 51, 0.15);
+    border: 1px solid rgba(255, 122, 51, 0.38);
+    color: var(--primary-accent);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .passport-identity {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .passport-avatar {
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #e65100 0%, #ff9800 60%, #ffb74d 100%);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 14px 30px -8px rgba(230, 81, 0, 0.55);
+    flex-shrink: 0;
+  }
+
+  .passport-name {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .passport-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* Elevation Meter */
+  .elevation-box {
+    padding: 1.1rem 1.25rem;
+    border-radius: 20px;
+    background: var(--lg-bg-subtle);
+    border: 1px solid var(--lg-divider);
+  }
+
+  .elevation-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .elevation-rank {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-color);
+  }
+
+  .elevation-alt {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary-accent);
+  }
+
+  .elevation-track {
+    height: 9px;
+    border-radius: 999px;
+    background: var(--lg-pill-bg);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .elevation-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e65100 0%, #ffb043 60%, #38bdf8 100%);
+    box-shadow: 0 0 16px rgba(255, 138, 61, 0.6);
+    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .elevation-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  /* Telemetry 2x2 Bento Grid */
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .telemetry-tile {
+    padding: 1.35rem;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 142px;
+  }
+
+  .telemetry-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    background: rgba(255, 122, 51, 0.14);
+    border: 1px solid rgba(255, 122, 51, 0.25);
+    color: var(--primary-accent);
+  }
+
+  .telemetry-icon.glacier {
+    background: rgba(14, 165, 233, 0.14);
+    border-color: rgba(14, 165, 233, 0.28);
+    color: #38bdf8;
+  }
+
+  .telemetry-icon.emerald {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.28);
+    color: #10b981;
+  }
+
+  .telemetry-val {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--text-color);
+    margin-top: 0.85rem;
+  }
+
+  .telemetry-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ─── LIQUID GLASS SEGMENTED DOCK (Organizes Slabs Cleanly) ─── */
+  .basecamp-dock-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .lg-segmented-dock {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--lg-bg);
+    backdrop-filter: var(--lg-blur);
+    -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-specular-top), var(--lg-shadow);
+  }
+
+  .lg-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lg-seg-btn:hover {
+    color: var(--text-color);
+  }
+
+  .lg-seg-btn.active {
+    background: linear-gradient(135deg, #e65100, #ff8f00);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(230, 81, 0, 0.4);
+  }
+
+  /* ─── MODULAR WORKSPACE SLABS GRID ─── */
+  .basecamp-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .basecamp-workspace.single-focus {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 991.98px) {
+    .basecamp-workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .slab-panel {
+    padding: clamp(1.4rem, 2.8vw, 2.1rem);
+  }
+
+  .slab-panel.full-span {
+    grid-column: 1 / -1;
+  }
+
+  .slab-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--lg-divider);
+  }
+
+  .slab-panel-title {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
     gap: 10px;
   }
 
-  .booking-item-card.has-booking {
-    border-left: 5px solid var(--primary-accent);
+  /* ─── BOARDING-PASS STYLE STAY CARDS ─── */
+  .stay-pass-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
   }
 
-  .upload-photo-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+  .stay-pass {
+    border-radius: 22px;
+    padding: 1.3rem 1.4rem;
+    background: var(--lg-bg-subtle);
+    border: 1px solid var(--lg-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    position: relative;
+    transition: transform 0.28s ease, border-color 0.28s ease;
+  }
+
+  .stay-pass:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 152, 0, 0.45);
+  }
+
+  .stay-pass-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .stay-pass-room {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.12rem;
+    color: var(--text-color);
+  }
+
+  .stay-pass-route {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 0;
+    border-top: 1px dashed var(--lg-divider);
+    border-bottom: 1px dashed var(--lg-divider);
+  }
+
+  .stay-date-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .stay-date-val {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-color);
+  }
+
+  .stay-pass-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 122, 51, 0.14);
+    color: var(--primary-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+  }
+
+  .stay-pass-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.85rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── INTERACTIVE DRAG & DROP PHOTO STUDIO ─── */
+  .lg-dropzone {
+    position: relative;
+    border: 1.5px dashed var(--lg-border);
     border-radius: 20px;
+    background: var(--lg-bg-subtle);
+    padding: 1.6rem 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.28s ease;
     overflow: hidden;
-    margin-bottom: 1.5rem;
-    box-shadow: var(--card-shadow);
   }
 
-  .upload-photo-img {
-    height: 180px;
+  .lg-dropzone:hover,
+  .lg-dropzone.drag-over {
+    border-color: var(--primary-accent);
+    background: rgba(255, 122, 51, 0.08);
+  }
+
+  .lg-dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 3;
+  }
+
+  .dropzone-preview-wrap {
+    display: none;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    max-height: 210px;
+  }
+
+  .dropzone-preview-wrap.has-file {
+    display: block;
+  }
+
+  .dropzone-preview-wrap img {
     width: 100%;
+    height: 200px;
     object-fit: cover;
+    display: block;
   }
 
-  .upload-photo-body {
-    padding: 1.2rem;
+  .dropzone-file-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(12, 16, 24, 0.72);
+    backdrop-filter: blur(12px);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  /* ─── PUBLISHED CAPTURES GRID ─── */
+  .captures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+    gap: 1.35rem;
+  }
+
+  .capture-card {
+    padding: 10px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .capture-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .capture-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .capture-card:hover .capture-thumb img {
+    transform: scale(1.07);
+  }
+
+  .capture-loc-chip {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(12, 16, 24, 0.62);
+    backdrop-filter: blur(12px);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .capture-body {
+    padding: 0.95rem 0.5rem 0.35rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .capture-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--lg-divider);
+  }
+
+  .slab-hidden {
+    display: none !important;
   }
 </style>
 
-<div class="members-page-wrapper">
-  <div class="container">
-    
-    <div class="row g-4">
-      
-      <!-- Left Column: User Profile & Hotel Bookings -->
-      <div class="col-lg-5 col-md-12">
-        
-        <!-- User Profile Card -->
-        <div class="dashboard-card">
-          <div class="user-badge-header">
-            <div class="user-large-avatar">{{ user.username|first|upper }}</div>
-            <div>
-              <h3 class="fw-bold mb-0" style="color: var(--text-color);">{{ user.username }}</h3>
-              <span class="text-warning small fw-bold">● Active Community Traveler</span>
-            </div>
+<div class="basecamp-shell">
+  <div class="topo-backdrop" aria-hidden="true"></div>
+
+  <div class="basecamp-container">
+    <!-- Top Header Row -->
+    <div class="basecamp-top-bar pour-reveal">
+      <div>
+        <span class="basecamp-greeting-tag">
+          <i class="fa-solid fa-compass"></i> Himalayan Explorer Basecamp
+        </span>
+        <h1 class="basecamp-title">
+          Namaste, {{ user.first_name|default:user.username }}
+        </h1>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="lg-pill live-clock-pill" title="Nepal Standard Time (UTC+5:45)">
+          <span class="live-pulse-dot"></span>
+          <span>KTM</span>
+          <strong id="ktmLiveTime">--:--</strong>
+          <span class="opacity-75">NPT</span>
+        </span>
+        <a href="{% url 'hms:room_cat' %}" class="lg-btn lg-btn-accent">
+          <i class="fa-solid fa-hotel"></i> Book a Stay
+        </a>
+      </div>
+    </div>
+
+    <!-- HERO BENTO ROW: Digital Passport + Telemetry Tiles -->
+    <section class="basecamp-hero-grid">
+      <!-- Unique Explorer Passport Card -->
+      <div class="lg-surface lg-interactive passport-card pour-reveal" data-glass-tilt>
+        <div class="passport-header">
+          <div>
+            <div class="passport-serial">NEPAL DIGITAL PASSPORT · NP-2026-{{ user.id|stringformat:"04d" }}</div>
           </div>
+          <span class="passport-stamp">
+            <i class="fa-solid fa-mountain"></i> {{ explorer_rank }}
+          </span>
+        </div>
 
-          <table class="table profile-info-table mb-4">
-            <tbody>
-              <tr>
-                <td>First Name:</td>
-                <td>{{ user.first_name|default:"Traveler" }}</td>
-              </tr>
-              <tr>
-                <td>Last Name:</td>
-                <td>{{ user.last_name|default:"Member" }}</td>
-              </tr>
-              <tr>
-                <td>Email:</td>
-                <td>{{ user.email }}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="d-flex gap-2">
-            <a href="{% url 'hms:room_cat' %}" class="btn-gradient-pill w-100 justify-content-center">
-              <i class="fa-solid fa-hotel"></i> Explore Hotels
-            </a>
+        <div class="passport-identity">
+          <div class="passport-avatar">{{ user.username|first|upper }}</div>
+          <div>
+            <h2 class="passport-name">
+              {% if user.first_name or user.last_name %}
+                {{ user.first_name }} {{ user.last_name }}
+              {% else %}
+                {{ user.username }}
+              {% endif %}
+            </h2>
+            <div class="passport-meta-row">
+              <span><i class="fa-solid fa-at text-warning me-1"></i>{{ user.username }}</span>
+              {% if user.email %}
+              <span><i class="fa-regular fa-envelope text-warning me-1"></i>{{ user.email }}</span>
+              {% endif %}
+              <span><i class="fa-regular fa-calendar text-warning me-1"></i>Joined {{ user.date_joined|date:"M Y" }}</span>
+            </div>
           </div>
         </div>
 
-        <!-- User Hotel Bookings Card -->
-        <div class="dashboard-card">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="fw-bold mb-0" style="color: var(--text-color);">
-              <i class="fa-solid fa-calendar-check text-warning me-2"></i>Your Bookings ({{ booking|length }})
-            </h4>
-            <a href="{% url 'hms:room_cat' %}" class="btn btn-outline-warning btn-sm rounded-pill px-3">
-              + New Stay
-            </a>
+        <div class="elevation-box">
+          <div class="elevation-top">
+            <span class="elevation-rank">
+              <i class="fa-solid fa-chart-line text-warning me-1"></i> Expedition Altitude Progress
+            </span>
+            <span class="elevation-alt">{{ elevation_m }} m / 8,848 m</span>
           </div>
+          <div class="elevation-track">
+            <div class="elevation-fill" style="width: {{ elevation_pct }}%;"></div>
+          </div>
+          <div class="elevation-ticks">
+            <span>1.4k Valley</span>
+            <span>3.4k Namche</span>
+            <span>5.5k Kala Patthar</span>
+            <span>8.8k Everest</span>
+          </div>
+        </div>
+      </div>
 
-          {% for b in booking %}
-          <div class="booking-item-card has-booking">
-            <div class="d-flex justify-content-between align-items-center">
-              <h5 class="fw-bold mb-0 text-warning">
-                <i class="fa-solid fa-bed me-2"></i>{{ b.room.Category.Category }} Room #{{ b.room.Room_number }}
-              </h5>
-              <span class="badge bg-success rounded-pill px-3 py-1">Confirmed</span>
-            </div>
-            
-            <div class="small text-muted">
-              <div><i class="fa-solid fa-arrow-right-to-bracket text-success me-2"></i><strong>Check-in:</strong> {{ b.check_in|date:"M j, Y — g:i A" }}</div>
-              <div><i class="fa-solid fa-arrow-right-from-bracket text-danger me-2"></i><strong>Check-out:</strong> {{ b.check_out|date:"M j, Y — g:i A" }}</div>
-              <div><i class="fa-solid fa-tag text-warning me-2"></i><strong>Price:</strong> NPR {{ b.room.Price }} / night</div>
-            </div>
+      <!-- 2x2 Liquid Glass Telemetry Bento -->
+      <div class="telemetry-grid" data-pour-stagger>
+        <div class="lg-surface lg-interactive telemetry-tile pour-reveal">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="telemetry-icon"><i class="fa-solid fa-bed"></i></span>
+            <span class="lg-pill" style="padding: 3px 10px; font-size: 0.72rem;">Stays</span>
           </div>
+          <div>
+            <div class="telemetry-val">{{ booking|length }}</div>
+            <div class="telemetry-label">Confirmed Bookings</div>
+          </div>
+        </div>
+
+        <div class="lg-surface lg-interactive telemetry-tile pour-reveal">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="telemetry-icon glacier"><i class="fa-solid fa-camera-retro"></i></span>
+            <span class="lg-pill" style="padding: 3px 10px; font-size: 0.72rem;">Gallery</span>
+          </div>
+          <div>
+            <div class="telemetry-val">{{ photoData|length }}</div>
+            <div class="telemetry-label">Published Captures</div>
+          </div>
+        </div>
+
+        <div class="lg-surface lg-interactive telemetry-tile pour-reveal">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="telemetry-icon emerald"><i class="fa-solid fa-map-pin"></i></span>
+            <span class="lg-pill" style="padding: 3px 10px; font-size: 0.72rem;">Regions</span>
+          </div>
+          <div>
+            <div class="telemetry-val">{{ unique_locations }}</div>
+            <div class="telemetry-label">Locations Logged</div>
+          </div>
+        </div>
+
+        <a href="{% url 'gallary' %}" class="lg-surface lg-interactive telemetry-tile pour-reveal" data-cursor-text="Open Gallery →">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="telemetry-icon"><i class="fa-solid fa-compass"></i></span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-warning"></i>
+          </div>
+          <div>
+            <div class="telemetry-val" style="font-size: 1.35rem;">Visual Nepal</div>
+            <div class="telemetry-label">Explore Community Feed</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- LIQUID GLASS SEGMENTED WORKSPACE DOCK -->
+    <div class="basecamp-dock-wrap pour-reveal">
+      <div class="lg-segmented-dock" role="tablist" aria-label="Basecamp sections">
+        <button type="button" class="lg-seg-btn active" data-tab="all">
+          <i class="fa-solid fa-table-cells-large"></i> Overview
+        </button>
+        <button type="button" class="lg-seg-btn" data-tab="stays">
+          <i class="fa-solid fa-ticket"></i> Stay Passes ({{ booking|length }})
+        </button>
+        <button type="button" class="lg-seg-btn" data-tab="studio">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Capture Studio
+        </button>
+        <button type="button" class="lg-seg-btn" data-tab="captures">
+          <i class="fa-solid fa-images"></i> My Captures ({{ photoData|length }})
+        </button>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="{% url 'explore' %}" class="lg-pill"><i class="fa-solid fa-mountain-sun text-warning"></i> Explore Nepal</a>
+        <a href="{% url 'culture' %}" class="lg-pill"><i class="fa-solid fa-gopuram text-warning"></i> Culture</a>
+      </div>
+    </div>
+
+    <!-- MODULAR BENTO WORKSPACE SLABS -->
+    <div class="basecamp-workspace" id="basecampWorkspace">
+
+      <!-- SLAB A: Stay Passes (Hotel Reservations) -->
+      <section class="lg-surface slab-panel pour-reveal" data-slab-group="stays">
+        <div class="slab-panel-head">
+          <h3 class="slab-panel-title">
+            <i class="fa-solid fa-ticket text-warning"></i> Your Stay Passes
+          </h3>
+          <a href="{% url 'hms:room_cat' %}" class="lg-pill">
+            <i class="fa-solid fa-plus text-warning"></i> New Stay
+          </a>
+        </div>
+
+        <div class="stay-pass-list">
+          {% for b in booking %}
+          <article class="stay-pass">
+            <div class="stay-pass-top">
+              <div>
+                <div class="stay-pass-room">{{ b.room.Category.Category }} Suite · Room #{{ b.room.Room_number }}</div>
+                <small class="text-muted">Reservation #VN-{{ b.id|stringformat:"04d" }}</small>
+              </div>
+              <span class="lg-pill" style="background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #10b981; padding: 4px 12px;">
+                <span class="live-pulse-dot" style="width:6px;height:6px;"></span> Confirmed
+              </span>
+            </div>
+
+            <div class="stay-pass-route">
+              <div>
+                <span class="stay-date-label">Check-In</span>
+                <span class="stay-date-val">{{ b.check_in|date:"M j, Y" }}</span>
+                <div class="small text-muted">{{ b.check_in|date:"g:i A" }}</div>
+              </div>
+              <div class="stay-pass-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+              <div class="text-end">
+                <span class="stay-date-label">Check-Out</span>
+                <span class="stay-date-val">{{ b.check_out|date:"M j, Y" }}</span>
+                <div class="small text-muted">{{ b.check_out|date:"g:i A" }}</div>
+              </div>
+            </div>
+
+            <div class="stay-pass-foot">
+              <span><i class="fa-solid fa-bed text-warning me-1"></i>{{ b.room.Beds }} Bed{% if b.room.Beds > 1 %}s{% endif %} · Up to {{ b.room.Capacity }} Guests</span>
+              <strong style="color: var(--text-color);">NPR {{ b.room.Price }} <span class="fw-normal text-muted">/ night</span></strong>
+            </div>
+          </article>
           {% empty %}
-          <div class="text-center py-4 text-muted">
-            <i class="fa-solid fa-hotel fa-2x mb-2 opacity-50"></i>
-            <p class="mb-3">You haven't booked any rooms yet.</p>
-            <a href="{% url 'hms:room_cat' %}" class="btn btn-warning btn-sm fw-bold rounded-pill px-4">
-              Browse Available Rooms
+          <div class="text-center py-5 px-3">
+            <div class="telemetry-icon mx-auto mb-3" style="width:56px;height:56px;font-size:1.4rem;">
+              <i class="fa-solid fa-hotel"></i>
+            </div>
+            <h5 class="fw-bold mb-1" style="color: var(--text-color);">No Stay Passes Yet</h5>
+            <p class="small text-muted mb-4">Reserve a cozy mountain room or luxury Himalayan suite to unlock your first pass.</p>
+            <a href="{% url 'hms:room_cat' %}" class="lg-btn lg-btn-accent">
+              <i class="fa-solid fa-compass"></i> Browse Himalayan Hotels
             </a>
           </div>
           {% endfor %}
         </div>
+      </section>
 
-      </div>
-
-      <!-- Right Column: Upload Photo & Community Uploads -->
-      <div class="col-lg-7 col-md-12">
-        
-        <!-- Upload Form Card -->
-        <div class="dashboard-card">
-          <h4 class="fw-bold mb-3" style="color: var(--text-color);">
-            <i class="fa-solid fa-cloud-arrow-up text-warning me-2"></i>Share Your Travel Photo
-          </h4>
-          <p class="text-muted small mb-4">Post memorable photos from your Nepal journeys to the public community gallery.</p>
-
-          <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
-            <div class="row g-3 mb-3">
-              <div class="col-md-6">
-                <label class="form-label small fw-bold" style="color: var(--text-color);">Photo Title</label>
-                <input type="text" class="form-control rounded-pill px-3" name="title" placeholder="e.g. Sunrise at Sarangkot" required />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-bold" style="color: var(--text-color);">Location</label>
-                <input type="text" class="form-control rounded-pill px-3" name="location" placeholder="e.g. Pokhara" required />
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label small fw-bold" style="color: var(--text-color);">Select Photo File</label>
-              <input type="file" class="form-control rounded-3" name="photo" accept="image/*" required />
-            </div>
-
-            <div class="mb-4">
-              <label class="form-label small fw-bold" style="color: var(--text-color);">Story / Description</label>
-              <textarea class="form-control rounded-3" name="description" rows="3" placeholder="Describe this breathtaking moment..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn-gradient-pill">
-              <i class="fa-solid fa-paper-plane"></i> Publish to Community Gallery
-            </button>
-          </form>
+      <!-- SLAB B: Capture Studio (Interactive Photo Upload) -->
+      <section class="lg-surface slab-panel pour-reveal" data-slab-group="studio">
+        <div class="slab-panel-head">
+          <h3 class="slab-panel-title">
+            <i class="fa-solid fa-wand-magic-sparkles text-warning"></i> Capture Studio
+          </h3>
+          <span class="lg-pill" style="font-size: 0.74rem;">Public Gallery</span>
         </div>
 
-        <!-- User Uploads List -->
-        <div class="dashboard-card">
-          <h4 class="fw-bold mb-4" style="color: var(--text-color);">
-            <i class="fa-solid fa-images text-warning me-2"></i>Your Published Captures ({{ photoData|length }})
-          </h4>
+        <form method="POST" enctype="multipart/form-data" id="captureUploadForm">
+          {% csrf_token %}
 
-          <div class="row g-3">
-            {% for data in photoData %}
-            <div class="col-md-6">
-              <div class="upload-photo-card">
-                <img src="{{ data.file.url }}" class="upload-photo-img" alt="{{ data.title }}" />
-                <div class="upload-photo-body">
-                  <h5 class="fw-bold mb-1" style="color: var(--text-color);">{{ data.title }}</h5>
-                  <p class="small text-muted mb-2"><i class="fa-solid fa-location-dot text-warning me-1"></i>{{ data.location }}</p>
-                  <p class="small text-muted mb-3">{{ data.description|truncatewords:14 }}</p>
-                  
-                  <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-                    <a href="{{ data.file.url }}" class="btn btn-outline-secondary btn-sm rounded-pill" download>
-                      <i class="fa-solid fa-download me-1"></i>Download
-                    </a>
-                    <form action="delete/" method="POST" class="d-inline">
-                      {% csrf_token %}
-                      <input type="hidden" value="{{ data.id }}" name="id" />
-                      <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill" onclick="return confirm('Delete this photo?')">
-                        <i class="fa-solid fa-trash me-1"></i>Delete
-                      </button>
-                    </form>
-                  </div>
+          <!-- Interactive Drag & Drop Photo Zone -->
+          <div class="mb-3">
+            <label class="form-label small fw-bold" style="color: var(--text-color);">Upload Travel Photograph</label>
+            <div class="lg-dropzone" id="photoDropzone">
+              <input type="file" name="photo" id="photoFileInput" accept="image/*" required />
+              <div id="dropzonePlaceholder">
+                <div class="telemetry-icon mx-auto mb-2" style="width:48px;height:48px;">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
                 </div>
+                <div class="fw-bold small" style="color: var(--text-color);">Drop an image here or click to browse</div>
+                <div class="text-muted" style="font-size: 0.78rem;">JPG, PNG, WEBP — shines in the Visual Nepal Gallery</div>
+              </div>
+              <div class="dropzone-preview-wrap" id="dropzonePreviewWrap">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Preview" id="dropzonePreviewImg" />
+                <span class="dropzone-file-badge" id="dropzoneFileName">Selected image</span>
               </div>
             </div>
-            {% empty %}
-            <div class="col-12 text-center py-4 text-muted">
-              <p>No photos uploaded yet. Use the form above to share your first memory!</p>
-            </div>
-            {% endfor %}
           </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold" style="color: var(--text-color);">Capture Title</label>
+              <input type="text" class="lg-input" name="title" placeholder="e.g. Golden Hour at Sarangkot" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold" style="color: var(--text-color);">Location in Nepal</label>
+              <input type="text" class="lg-input" name="location" placeholder="e.g. Pokhara, Kaski" required />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-bold" style="color: var(--text-color);">Travel Story</label>
+            <textarea class="lg-textarea" name="description" rows="3" placeholder="Share the moment behind this photograph..." required></textarea>
+          </div>
+
+          <button type="submit" class="lg-btn lg-btn-accent w-100">
+            <i class="fa-solid fa-paper-plane"></i> Publish Capture to Community Gallery
+          </button>
+        </form>
+      </section>
+
+      <!-- SLAB C: Published Captures (Full-Width Curated Grid) -->
+      <section class="lg-surface slab-panel full-span pour-reveal" data-slab-group="captures">
+        <div class="slab-panel-head">
+          <div>
+            <h3 class="slab-panel-title">
+              <i class="fa-solid fa-images text-warning"></i> Your Published Captures ({{ photoData|length }})
+            </h3>
+            <p class="small text-muted mb-0 mt-1">Click any capture to inspect in full glass lightbox view.</p>
+          </div>
+          <a href="{% url 'gallary' %}" class="lg-pill">
+            <i class="fa-solid fa-globe text-warning"></i> View Public Gallery
+          </a>
         </div>
 
-      </div>
+        {% if photoData %}
+        <div class="captures-grid" data-pour-stagger>
+          {% for data in photoData %}
+          <article class="lg-surface lg-interactive capture-card pour-reveal">
+            <div class="capture-thumb" data-cursor-text="Inspect →" onclick="openDashLightbox('{{ data.file.url }}', '{{ data.title|escapejs }}', '{{ data.location|escapejs }}', '{{ data.description|escapejs }}')">
+              <img src="{{ data.file.url }}" alt="{{ data.title }}" loading="lazy" />
+              <span class="capture-loc-chip">
+                <i class="fa-solid fa-location-dot text-warning me-1"></i>{{ data.location }}
+              </span>
+            </div>
+            <div class="capture-body">
+              <h5 class="fw-bold mb-1" style="color: var(--text-color); font-size: 1.05rem;">{{ data.title }}</h5>
+              <p class="small text-muted mb-3" style="line-height: 1.55;">{{ data.description|truncatewords:16 }}</p>
+              <div class="capture-actions">
+                <a href="{{ data.file.url }}" class="lg-pill" style="padding: 5px 12px; font-size: 0.78rem;" download>
+                  <i class="fa-solid fa-download text-warning"></i> Save
+                </a>
+                <form action="{% url 'delete' %}" method="POST" class="d-inline">
+                  {% csrf_token %}
+                  <input type="hidden" value="{{ data.id }}" name="id" />
+                  <button type="submit" class="lg-pill" style="padding: 5px 12px; font-size: 0.78rem; color: #ef4444; border-color: rgba(239, 68, 68, 0.35);" onclick="return confirm('Delete this photo from your captures?')">
+                    <i class="fa-solid fa-trash"></i> Delete
+                  </button>
+                </form>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <div class="telemetry-icon glacier mx-auto mb-3" style="width:58px;height:58px;font-size:1.45rem;">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <h5 class="fw-bold mb-1" style="color: var(--text-color);">Your Travel Filmstrip Is Empty</h5>
+          <p class="small text-muted mb-0">Upload your first capture in the Capture Studio to start climbing your Explorer Elevation.</p>
+        </div>
+        {% endif %}
+      </section>
 
     </div>
   </div>
 </div>
+
+<!-- Liquid Glass Lightbox Modal -->
+<div class="modal fade" id="dashLightboxModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content lg-surface lg-surface-strong" style="border-radius: 28px; color: var(--text-color);">
+      <div class="modal-header border-0 pb-0 px-4 pt-4">
+        <div>
+          <h5 class="modal-title fw-bold" id="dashModalTitle" style="color: var(--text-color);"></h5>
+          <small class="text-warning fw-bold" id="dashModalLocation"></small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 text-center">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="dashModalImg" class="img-fluid rounded-4 shadow-lg mb-3" style="max-height: 62vh; object-fit: contain;" alt="Capture preview" />
+        <p class="text-muted mb-0" id="dashModalDesc"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 1. Live Kathmandu (UTC+5:45) Clock
+  function updateKtmClock() {
+    const el = document.getElementById('ktmLiveTime');
+    if (!el) return;
+    try {
+      const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kathmandu',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+      el.textContent = formatter.format(new Date());
+    } catch (e) {
+      el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+  }
+  updateKtmClock();
+  setInterval(updateKtmClock, 15000);
+
+  // 2. Segmented Dock View Switcher (keeps slabs organized & scalable)
+  const segBtns = document.querySelectorAll('.lg-seg-btn');
+  const workspace = document.getElementById('basecampWorkspace');
+  const slabPanels = document.querySelectorAll('[data-slab-group]');
+
+  segBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      segBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.getAttribute('data-tab');
+
+      if (tab === 'all') {
+        workspace.classList.remove('single-focus');
+        slabPanels.forEach((panel) => panel.classList.remove('slab-hidden'));
+      } else {
+        workspace.classList.add('single-focus');
+        slabPanels.forEach((panel) => {
+          if (panel.getAttribute('data-slab-group') === tab) {
+            panel.classList.remove('slab-hidden');
+          } else {
+            panel.classList.add('slab-hidden');
+          }
+        });
+      }
+    });
+  });
+
+  // 3. Interactive Dropzone Live Preview
+  const fileInput = document.getElementById('photoFileInput');
+  const dropzone = document.getElementById('photoDropzone');
+  const placeholder = document.getElementById('dropzonePlaceholder');
+  const previewWrap = document.getElementById('dropzonePreviewWrap');
+  const previewImg = document.getElementById('dropzonePreviewImg');
+  const fileNameBadge = document.getElementById('dropzoneFileName');
+
+  if (fileInput && dropzone) {
+    ['dragenter', 'dragover'].forEach((evt) => {
+      dropzone.addEventListener(evt, () => dropzone.classList.add('drag-over'));
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      dropzone.addEventListener(evt, () => dropzone.classList.remove('drag-over'));
+    });
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        previewImg.src = ev.target.result;
+        const kb = Math.round(file.size / 1024);
+        fileNameBadge.textContent = `${file.name} (${kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB'})`;
+        placeholder.style.display = 'none';
+        previewWrap.classList.add('has-file');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // 4. Dashboard Capture Lightbox
+  function openDashLightbox(src, title, loc, desc) {
+    document.getElementById('dashModalImg').src = src;
+    document.getElementById('dashModalTitle').textContent = title;
+    document.getElementById('dashModalLocation').innerHTML = `<i class="fa-solid fa-location-dot me-1"></i>${loc}`;
+    document.getElementById('dashModalDesc').textContent = desc;
+    new bootstrap.Modal(document.getElementById('dashLightboxModal')).show();
+  }
+</script>
 {% endblock content %}

@@ -6,4 +6,5 @@ urlpatterns = [
     path('natural', natural, name='natural'),
     path('sport', sport, name='sport'),
     path('gallary', gallary, name='gallary'),
+    path('gallery', gallary, name='gallery'),
 ]
